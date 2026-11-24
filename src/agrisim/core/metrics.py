@@ -2,8 +2,18 @@
 import numpy as np
 
 def cvar(x, a=0.05):
-    x = np.sort(np.asarray(x))
-    return x[: max(1, int(np.ceil(a * len(x))))].mean()
+    """CVaR_a = trung bình của ⌈a·n⌉ kết quả thấp nhất (giá trị cao hơn là đuôi tốt hơn)."""
+    x = np.asarray(x); k = max(1, int(np.ceil(a * len(x))))
+    return np.partition(x, k - 1)[:k].mean()
+
+def p_loss(x):
+    """P(lỗ) = tỷ lệ replication có π < 0."""
+    return float((np.asarray(x) < 0).mean())
+
+def avg_loss(x):
+    """Mức lỗ trung bình = E[π | π < 0]; 0 nếu không có lần lỗ nào (H2 báo cáo bổ sung ở t_d = 5)."""
+    x = np.asarray(x); neg = x[x < 0]
+    return float(neg.mean()) if len(neg) else 0.0
 
 def summary(x, a=0.05):
     x = np.asarray(x); n = len(x); sd = x.std(ddof=1); m = x.mean()

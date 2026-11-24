@@ -31,3 +31,6 @@ Thumbs.db
 # --- Bí mật / cấu hình cá nhân ---
 .env
 .claude/settings.local.json
+
+# Tai lieu noi bo / file tai ve (co thong tin ca nhan) – khong dua len repo
+*.zip

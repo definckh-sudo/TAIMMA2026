@@ -25,6 +25,28 @@ def test_local_sale_pro_rata():
     r = ledger.local_sale(14, Q / 2, 1000, Q)
     assert r["allocated_cost_basis"] == pytest.approx(500)
 
+def _shock_one_delay(salvage):
+    """S2 trong cú sốc, 1 port delay (T = 11): lô bị từ chối (bộ số của thầy: π = −1.263,64 khi r_c = 0)."""
+    s = logistics.survival(0.015, 11)
+    return s, ledger.export_settlement(1000, Q, Q, s, 18, e=.15, c_ship=1.25, C_cold=.4, cold=0,
+                                       tau=.08, s_min=.85, r_c=0.0, T=11, salvage=salvage)
+
+@pytest.mark.parametrize("salvage", [0.0, 0.3, 0.5])
+def test_salvage_on_rejected_lot(salvage):
+    s, r = _shock_one_delay(salvage)
+    assert not r["accepted"] and r["import_duty"] == 0 and r["Q_sell"] == 0
+    assert r["LC"] == pytest.approx(1263.64, abs=.01)                      # LC không đổi theo salvage
+    assert r["salvage_revenue"] == pytest.approx(salvage * 18 * Q * s)
+    assert r["net_profit"] == pytest.approx(salvage * 18 * Q * s - 1263.64, abs=.01)
+    assert r["rejected_value"] == pytest.approx(18 * Q * s * (1 - salvage))
+
+def test_salvage_ignored_when_accepted():
+    s = logistics.survival(0.015, 10)
+    a = ledger.export_settlement(1000, Q, Q, s, 18, e=.15, c_ship=1.25, C_cold=.4, cold=0,
+                                 tau=.08, s_min=.85, r_c=0.0, T=10, salvage=0.5)
+    assert a["salvage_revenue"] == 0 and a["net_profit"] == pytest.approx(54.10, abs=.01)
+    assert a["spoilage_value"] == pytest.approx(18 * Q * (1 - s)) and a["rejected_value"] == 0
+
 def test_boundaries():
     assert logistics.survival(0.0, 10) == 1.0
     assert logistics.survival(0.01, 8) < logistics.survival(0.01, 6)

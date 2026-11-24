@@ -1,4 +1,16 @@
-{"experiment_id": "E3", "purpose": "Do vung H1, H2", "N_per_cell": 2000, "seed": 20261106,
- "heatmap": {"ship_mult": [1.0, 3.0, 0.25], "lambda_mult": [1.0, 2.0, 0.125]},
- "one_way": {"s_min": [0.80, 0.90], "delta_port": [1, 2], "salvage": [0.0, 0.3, 0.5],
-             "alpha": [0.1, 0.5], "r_c": [0.0, 0.005], "T_rounding": ["ceil", "round"]}}
+{"experiment_id": "E3", "purpose": "Do vung H1, H2 (Feedback 3 muc 5.2; Feedback 4 muc 4.2)",
+ "N_per_cell": 2000, "seed": 20261106, "budget": 500, "decision_rounds": [2, 5],
+ "strategies": ["S1", "S2", "S3", "S4"], "scenarios": ["baseline", "pandemic"], "bootstrap": 2000,
+ "heatmap": {"scenario": "pandemic", "phase": "departure",
+             "ship_mult": [1.0, 3.0, 0.25], "lambda_mult": [1.0, 2.0, 0.125],
+             "_note": "Ghi de he so cua giai doan khoi hanh cua t_d (t_d=5 -> GD2: v1.0 = 2.5 / 1.5; t_d=2 -> GD1: v1.0 = 1.05 / 1.0)."},
+ "one_way": {
+   "params.quality.s_min":    [0.80, 0.90],
+   "params.quality.salvage":  [0.0, 0.3, 0.5],
+   "params.npc.alpha":        [0.1, 0.5],
+   "params.capital.r_c":      [0.0, 0.005],
+   "scenario.port.delta_port":[1, 2],
+   "scenario.sigma_mult":     [0.5],
+   "scenario.T_convention":   ["v1.0", "ceil", "round", "floor"]},
+ "T_convention": {"scenarios": ["pandemic"], "T0": 6, "T_mult": [1.10, 1.60, 1.25],
+   "_note": "Proposal A4: T = 6 x 1.10/1.60/1.25 = 6.6/9.6/7.5. v1.0 dung 6/10/8 (D5); ceil va round deu cho 7/10/8; floor cho 6/9/7."}}

@@ -1,20 +1,69 @@
-# AgriSim Global – lõi mô phỏng (không UI)
+# AgriSim Global – simulation core
 
-Một nguồn công thức duy nhất (`src/agrisim/core`) dùng chung cho: chạy ván chơi, Monte Carlo, test và đối chiếu Excel.
+Simulation core of **AgriSim Global**, a serious game that combines AMM-based price formation (a constant-product
+rice–USDG pool), perishable-goods logistics (lead time, port congestion, quality decay, climate-controlled
+containers) and scenario-driven risk decisions (a three-phase *Pandemic Shock*). This repository is the online
+appendix of the paper: every number, table and figure in the paper is produced by the code and configuration here.
 
-## Chạy nhanh
+A single set of formulas (`src/agrisim/core`) is shared by the playable game, the Monte Carlo experiments, the test
+suite and the Excel cross-check, so the model that is verified computationally is the model students play.
+
+> Scenario values are synthetic. Parameters are labelled *Calibrated*, *Design* or *Proxy* in
+> `config/parameters_v1.0.json` and in the model specification; Design and Proxy values are not estimates of real
+> rice markets.
+
+## Quick start
 ```bash
+python -m venv .venv && .venv/Scripts/activate     # Windows (Linux/macOS: source .venv/bin/activate)
 pip install -r requirements.txt
-python -m pytest -q                       # 30 test: AMM, NPC, D7, luồng ván, tái lập, port/hint
-python scripts/run_demo.py                # S1–S4 trên cùng diễn biến baseline và đại dịch
-python scripts/run_game.py --strategy S3  # một ván 15 vòng, ghi SQLite + CSV event log
-python scripts/run_mc.py --n 200          # Monte Carlo E1 + E2 (bỏ --n để chạy N = 10.000 theo config)
-python scripts/run_d7_cases.py            # tình huống COVID theo D7, khớp excel/D7_COVID_tinh_huong.xlsx
+python -m pytest -q                                 # verification tests
+python scripts/run_demo.py                          # S1–S4 on one baseline and one pandemic path
+python scripts/run_game.py --strategy S3            # one 15-round game, SQLite event log + CSV export
 ```
 
-## Phân lớp
-`config/` (tham số, kịch bản, thí nghiệm) → `core/` (công thức) → `domain/` (đối tượng) → `engine/` (luồng 9 bước/vòng)
-→ `agents/` (S1–S4) → `storage/` (SQLite, CSV) → `sim/` (Monte Carlo) → `analysis/` (bảng, hình, debrief).
-Quy tắc: lớp dưới không import lớp trên; `sim/` và `scripts/` không tự viết công thức.
+## Reproducing the paper
+```bash
+python scripts/reproduce.py --list                  # artefact -> command
+python scripts/reproduce.py all --workers 8         # all tables and figures at the locked sample sizes
+python scripts/reproduce.py all --quick             # fast smoke run (small N, not for the paper)
+```
 
-Xem `docs/open_items.md` cho các điểm còn chờ chốt.
+| Artefact | Command | Output (`data/`) |
+|---|---|---|
+| Verification tests (Sect. 5.1) | `python -m pytest -q` | console |
+| Table 5 – E1 strategy comparison, B = 500 | `python scripts/run_mc.py` | `results/e1_summary.csv`, `e1_paired_B500.csv`, `e1_H1.csv`, `e1_H2.csv` |
+| Fig. 3 – E1 profit distributions | `python scripts/run_mc.py` | `figures/e1_box_pandemic_B500_td{2,5}.pdf` |
+| Fig. 4 – E2 profit vs. trade size | `python scripts/run_mc.py` | `figures/e2_profit_curve_f*.pdf`, `results/e2_*.csv` |
+| Fig. 5 – E3 robustness | `python scripts/run_e3.py` | `figures/e3_strategy_map_td*.pdf`, `e3_tornado_*.pdf`, `results/e3_verdicts.csv` |
+
+Every result file `X.csv`/`X.pdf` has a sibling `X.meta.json` recording the model version, parameter version,
+scenario versions, seed, sample size, bootstrap count, git commit (with a dirty flag) and the exact command.
+Result rows also carry `model_version`, `parameter_version` and `git_commit`.
+
+Experiment protocol (locked before the main run): seed 20261106; common random numbers across strategies and
+decision rounds; E1 N = 10,000 per cell, E3 N = 2,000 per cell; CVaR at 5 %; 2,000 paired bootstrap resamples for
+95 % confidence intervals. See `config/experiments/*.json`.
+
+## Repository layout
+```
+config/        parameters_v1.0.json, scenarios/ (baseline, pandemic), experiments/ (E1–E3)
+src/agrisim/
+  core/        pure formulas: AMM, pricing, NPC, quality decay, cost ledger, Monte Carlo metrics
+  domain/      entities: pool, market path, player, shipment, NPC trader, events
+  engine/      seeded scenario engine, hints, action validation, 9-step round, game session
+  agents/      strategies S1–S4, arbitrage agent for E2
+  storage/     SQLite schema (ERD), event log writer, CSV export
+  sim/         Monte Carlo runner (parallel), E1–E3 definitions, parameter variants, provenance
+  analysis/    summary tables, H1/H2 tests (paired bootstrap), figures, debrief
+scripts/       entry points (run_*.py, reproduce.py)
+tests/         unit, integration and regression tests
+excel/         Excel workbook of the deterministic cost-ledger cases and its generator
+docs/          ERD, open items, Vietnamese README
+```
+Layering rule: lower layers never import higher ones; `sim/` and `scripts/` never re-implement formulas.
+
+## Data policy
+No participant data is stored in this repository. Pilot logs use pseudonymous IDs and are kept outside the repo.
+
+## Licence
+To be decided by the team before the public release (see `docs/open_items.md`).

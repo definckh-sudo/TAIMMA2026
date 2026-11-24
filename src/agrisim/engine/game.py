@@ -62,10 +62,14 @@ class GameSession:
         ships = [s.settlement for s in self.player.shipments if s.settlement]
         return dict(run_id=self.run_id, scenario=self.scenario.scenario_id, seed=self.seed,
                     replication=self.replication, model_version=self.model_version(),
+                    parameter_version=self.params.get("parameter_version", "unknown"),
                     final_cash=self.player.cash, inventory_value=inv_value,
                     profit=wealth - self.start_cash, n_shipments=len(self.player.shipments),
                     rejected=sum(1 for s in ships if not s["accepted"]),
-                    port_delay=sum(s.port_delay for s in self.player.shipments))
+                    port_delay=sum(s.port_delay for s in self.player.shipments),
+                    spoilage_value=sum(s["spoilage_value"] for s in ships),
+                    rejected_value=sum(s["rejected_value"] for s in ships),
+                    salvage_revenue=sum(s["salvage_revenue"] for s in ships))
 
     @staticmethod
     def model_version():

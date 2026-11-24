@@ -93,7 +93,8 @@ def step8_settle(game, r):
             sh.gross_usdg, sh.Q_acquired, sh.Q0, s_T, game.true_path.europe.price(r),
             e=ph0.export_fee, c_ship=p["route_asia_europe"]["c_ship"] * ph0.ship_mult,
             C_cold=p["quality"]["C_cold"], cold=sh.cold, tau=p["route_asia_europe"]["tau"],
-            s_min=p["quality"]["s_min"], r_c=p["capital"]["r_c"], T=sh.elapsed_rounds)
+            s_min=p["quality"]["s_min"], r_c=p["capital"]["r_c"], T=sh.elapsed_rounds,
+            salvage=p["quality"].get("salvage", 0.0))
         res |= dict(shipment_id=sh.shipment_id, s_T=s_T, arrival_round=r)
         sh.settlement = res
         sh.status = ShipmentStatus.SETTLED if res["accepted"] else ShipmentStatus.REJECTED
