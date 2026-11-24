@@ -19,4 +19,6 @@ erDiagram
     ROUND_SNAPSHOT { text run_id FK  int round  real cash  real rice  real X  real Y  real P_pool }
 ```
 
+Sự kiện hành vi giao diện (Feedback 4 mục 4.2): `quote_view`, `dashboard_view`, `hint_view`, `action_cancel` ghi vào bảng `event` (cột `event_type` dạng text, payload JSON) nên không cần thêm bảng; giao diện gọi `GameSession.log_ui(round, EventType.X, payload)`.
+
 Việc cần chốt: kiểu dữ liệu và đơn vị từng trường (data dictionary), khóa ngoại hint → action kế tiếp (hint_id), bảng `local_sale` riêng hay để trong `event`.

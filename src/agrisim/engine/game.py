@@ -4,7 +4,7 @@ from .. import MODEL_VERSION
 from ..domain.pool import Pool
 from ..domain.player import Player
 from ..domain.npc_trader import NPCTrader
-from ..domain.events import Event
+from ..domain.events import Event, UI_EVENTS
 from ..domain.shipment import ShipmentStatus
 from .scenario_engine import generate_true_path
 from .round_runner import run_round
@@ -30,6 +30,12 @@ class GameSession:
     def next_id(self, prefix):
         self._ids += 1
         return f"{prefix}{self._ids:03d}"
+
+    def log_ui(self, r, etype, payload=None):
+        """Điểm ghi log cho giao diện: chỉ nhận sự kiện hành vi (UI_EVENTS), actor luôn là 'player'."""
+        if etype not in UI_EVENTS:
+            raise ValueError(f"{etype} không phải sự kiện giao diện")
+        self.log(r, etype, "player", payload)
 
     def log(self, r, etype, actor, payload=None, before=None, after=None):
         self._seq += 1

@@ -1,7 +1,7 @@
 """CHẠY CHÍNH: một ván 15 vòng cho một chiến lược, ghi event log vào SQLite, in kết quả.
 Ví dụ: python scripts/run_game.py --scenario pandemic --strategy S3 --budget 500 --seed 1"""
 import argparse, _path  # noqa: F401
-from agrisim.config import load_params, load_scenario
+from agrisim.config import load_params, load_scenario, DB_PATH
 from agrisim.agents import STRATEGIES
 from agrisim.engine.game import GameSession
 from agrisim.storage.db import connect
@@ -12,7 +12,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--scenario", default="pandemic"); ap.add_argument("--strategy", default="S3")
 ap.add_argument("--budget", type=float, default=500); ap.add_argument("--seed", type=int, default=20261106)
 ap.add_argument("--rep", type=int, default=0); ap.add_argument("--decision-round", type=int, default=5)
-ap.add_argument("--db", default="data/db/agrisim.db")
+ap.add_argument("--db", default=str(DB_PATH))
 a = ap.parse_args()
 
 con = connect(a.db); writer = EventLogWriter(con)

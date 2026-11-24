@@ -15,8 +15,5 @@
      "p_false_price": 0.10}
   ],
   "port_events": {"rounds": [6, 9], "p_port": 0.30, "delta_port": 1, "cumulative": true},
-  "random_events": [
-    {"id": "asia_export_restriction", "round": 5, "probability": 0.5,
-     "status": "TODO: Proposal A3 co su kien nay, v1.0 chua khoa tac dong -> can nhom chot"}
-  ]
+  "notes": "Su kien siet xuat khau vong 5 (Proposal A3) KHONG dua vao v1.0 (Feedback 4, muc 4.3): tac dong han che xuat khau the hien qua phi xuat khau 15% cua GD2."
 }

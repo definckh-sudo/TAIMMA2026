@@ -5,6 +5,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG_DIR = ROOT / "config"
+DATA_DIR = ROOT / "data"          # output luôn ghi vào <gốc repo>/data, chạy từ thư mục nào cũng vậy
+DB_PATH = DATA_DIR / "db" / "agrisim.db"
+RESULTS_DIR = DATA_DIR / "results"
+FIGURES_DIR = DATA_DIR / "figures"
 
 @dataclass(frozen=True)
 class Phase:

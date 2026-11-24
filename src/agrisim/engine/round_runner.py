@@ -55,6 +55,8 @@ def step4_5_actions(game, r, ph, obs):
             game.player.cash -= C_out - sh.gross_usdg                            # C_acq đã trả lúc mua
             info = {k: v for k, v in vars(sh).items() if k not in ("applied_event_ids", "settlement")}
             game.log(r, EventType.SHIPMENT_CREATE, "player", info | {"C_out": C_out, "status": sh.status.value})
+        elif a.kind == "cancel":                       # hủy lệnh đang soạn: chỉ ghi log, không đổi trạng thái
+            game.log(r, EventType.ACTION_CANCEL, "player", {"kind": "cancel"})
 
 def step6_npc(game, r):
     if game.npc:
@@ -62,14 +64,19 @@ def step6_npc(game, r):
         game.log(r, EventType.NPC_ARBITRAGE, "npc", res)
 
 def step7_update_shipments(game, r):
-    """Shipment tạo ở vòng t chỉ bắt đầu đếm từ vòng t+1 (D1); port event cộng dồn tối đa (D3)."""
+    """Shipment tạo ở vòng t chỉ bắt đầu đếm từ vòng t+1 (D1); port event cộng dồn tối đa (D3).
+    Mỗi port event cộng δ_port vòng (đọc từ kịch bản, mặc định 1), tổng trễ không vượt max_port_delay."""
+    pe = game.scenario.port_events or {}
+    delta = pe.get("delta_port", 1)
+    cumulative = pe.get("cumulative", True)
+    max_delay = game.params["game"]["max_port_delay"]
     for sh in game.player.shipments:
         if sh.status != ShipmentStatus.IN_TRANSIT or sh.round_depart >= r:
             continue
         ev = f"port-r{r}"
         if game.true_path.port_event.get(r) and ev not in sh.applied_event_ids \
-                and sh.port_delay < game.params["game"]["max_port_delay"]:
-            sh.port_delay += 1; sh.applied_event_ids.add(ev)
+                and sh.port_delay < max_delay and (cumulative or not sh.applied_event_ids):
+            sh.port_delay = min(sh.port_delay + delta, max_delay); sh.applied_event_ids.add(ev)
         sh.elapsed_rounds += 1
         game.log(r, EventType.SHIPMENT_UPDATE, "engine",
                  {"shipment_id": sh.shipment_id, "elapsed": sh.elapsed_rounds, "port_delay": sh.port_delay})
