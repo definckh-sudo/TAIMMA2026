@@ -1,0 +1,14 @@
+Log toàn vẹn: True
+          run_id: pandemic-20261106-0-333093
+        scenario: pandemic
+            seed: 20261106
+     replication: 0
+   model_version: 0.1.0
+      final_cash: 1359.63
+ inventory_value: 0.00
+          profit: -640.37
+     n_shipments: 1
+        rejected: 1
+      port_delay: 3
+  SH001: đi vòng 5, trễ 3, đến vòng 18, s_T=0.8216, nhận=False, LC=640.37, π=-640.37
+CSV: data\results\event.csv

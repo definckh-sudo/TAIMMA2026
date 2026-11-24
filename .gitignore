@@ -1,5 +1,33 @@
-data/db/*.db
-data/results/*
-data/figures/*
+# --- Output sinh ra khi chạy (ở bất kỳ thư mục nào, kể cả scripts/data/) ---
+**/data/db/*.db
+**/data/results/*
+**/data/figures/*
+scripts/data/
+# Giữ lại mốc kết quả gốc để so sánh
+!data/baseline_*/
+!data/baseline_*/**
+
+# Output của các script Excel/D7 và file kết quả tạm ở gốc repo
+excel/d7_results.csv
+excel/~$*.xlsx
+/baseline_*.txt
+
+# --- Python ---
 __pycache__/
+*.py[cod]
+*.egg-info/
 .pytest_cache/
+.venv/
+venv/
+env/
+
+# --- IDE / hệ điều hành ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Bí mật / cấu hình cá nhân ---
+.env
+.claude/settings.local.json
