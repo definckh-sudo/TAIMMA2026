@@ -34,3 +34,21 @@ Thumbs.db
 
 # Tai lieu noi bo / file tai ve (co thong tin ca nhan) – khong dua len repo
 *.zip
+
+# Tai lieu nhom (Word/PDF/HTML/memo) - chia se qua Drive, khong qua repo
+*.docx
+~$*.docx
+/*.pdf
+/*.html
+*_Decision_Memo*.md
+
+# Du lieu pilot / nguoi tham gia - KHONG BAO GIO dua len repo
+pilot/
+**/pilot_data/
+*.sqlite
+*.db
+*.log
+
+# Ket qua chay tam
+.coverage
+htmlcov/
