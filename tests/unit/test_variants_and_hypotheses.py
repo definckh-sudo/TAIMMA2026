@@ -41,9 +41,12 @@ def test_salvage_override_changes_only_rejected_lots():
 
 def test_e2_noisy_keeps_argmax_near_d_star():
     from agrisim.agents.arbitrage import noisy_trade_size
+    """B9: so Δhat_r (lưới) với Δ*_r (nghiệm đóng) trên CÙNG giá P_r của từng lần bốc."""
     r = noisy_trade_size(1000, 10000, 14.0, 0.003, np.arange(0, 4001, 10), 0.10, 2000, 1)
-    assert r["rel_error"] < 0.02 and r["argmax_in_choice_region"]
-    assert 0 < r["p_loss_at_star"] < 1
+    assert r["median_rel_error"] < 0.01 and r["share_rel_error_le_1pct"] > 0.95
+    assert r["median_in_p5_p95"] and r["d_star_p5"] < r["d_star_expected_price"] < r["d_star_p95"]
+    assert r["share_at_grid_edge"] < 0.01         # hiếm: lần bốc giá rất cao làm Δ*_r vượt biên 4.000 USDG
+    assert 0 < r["p_loss_at_expected_star"] < 1
 
 def test_hypothesis_tables_on_synthetic_data():
     from agrisim.analysis.hypotheses import h1, h2, paired_table
@@ -59,8 +62,26 @@ def test_hypothesis_tables_on_synthetic_data():
     v1 = h1(df, B=200)
     assert v1[v1.comparison.str.startswith("baseline vs pandemic")].supported.all()
     v2 = h2(df, B=200)
-    assert bool(v2[v2.role == "primary"].supported.iloc[0])
+    prim = v2[v2.role == "primary"].iloc[0]
+    assert prim.supported and prim.status == "supported"
     assert len(paired_table(df[df.t_d == 2], B=50)) == 2 * 3 * 3
+    from agrisim.analysis.hypotheses import leaders
+    ld = leaders(df, B=100).set_index(["scenario", "t_d"])
+    assert ld.loc[("pandemic", 2), "leader"] == "S1" and ld.loc[("pandemic", 2), "runner_up"] == "S3"
+    assert ld.loc[("pandemic", 2), "gap"] == pytest.approx(40) and ld.loc[("pandemic", 2), "gap_excludes_zero"]
+
+def test_h2_partial_when_only_cvar_improves():
+    """B4: chỉ một trong hai điều kiện đạt -> 'partial', không đổi tiêu chí sang một chỉ số."""
+    from agrisim.analysis.hypotheses import h2
+    n = 600; rows = []
+    for rep in range(n):
+        base = 10 + (rep % 50)                                     # luôn lãi, trừ đuôi bên dưới
+        s2 = base if rep >= 30 else -200.0                         # 5% đuôi rất xấu
+        s3 = base if rep >= 30 else -50.0                          # cùng số lần lỗ, nhưng lỗ nhẹ hơn
+        rows += [dict(scenario="pandemic", strategy="S2", t_d=2, B=500, replication=rep, profit=s2),
+                 dict(scenario="pandemic", strategy="S3", t_d=2, B=500, replication=rep, profit=s3)]
+    prim = h2(pd.DataFrame(rows), B=200).iloc[0]
+    assert prim.status == "partial" and not prim.supported
 
 def test_metadata_has_versions_and_commit(tmp_path):
     from agrisim.sim.provenance import run_metadata, write_table

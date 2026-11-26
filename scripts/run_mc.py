@@ -7,7 +7,7 @@ from agrisim.config import RESULTS_DIR, FIGURES_DIR, load_experiment
 from agrisim.sim.experiments import e1, e2, e2_noisy
 from agrisim.sim.provenance import run_metadata, write_table, write_meta
 from agrisim.analysis.summary import summary_table
-from agrisim.analysis.hypotheses import paired_table, h1, h2
+from agrisim.analysis.hypotheses import paired_table, h1, h2, leaders
 from agrisim.analysis.figures import boxplot_profit, profit_curves
 
 def main():
@@ -29,12 +29,15 @@ def main():
     main = df[df.B == main_B]
     write_table(paired_table(main, B=Bb), RESULTS_DIR / "e1_paired_B500.csv", meta)
     v1, v2 = h1(df, main_B, Bb), h2(df, main_B, cfg1.get("h2_main_td", 2), Bb)
+    lead = leaders(df, main_B, Bb)
     write_table(v1, RESULTS_DIR / "e1_H1.csv", meta); write_table(v2, RESULTS_DIR / "e1_H2.csv", meta)
-    cols = ["scenario", "t_d", "strategy", "mean", "p_loss", "cvar", "avg_loss", "rank_mean", "rank_cvar"]
+    write_table(lead, RESULTS_DIR / "e1_leaders.csv", meta)
+    cols = ["scenario", "t_d", "strategy", "mean", "p_loss", "cvar", "mean_loss_cond", "rank_mean", "rank_cvar"]
     print(tab[tab.B == main_B][cols].round(2).to_string(index=False))
+    print("\nChiến lược đứng đầu và khoảng cách với chiến lược kế tiếp:"); print(lead.round(2).to_string(index=False))
     print("\nH1:"); print(v1.round(2).to_string(index=False))
     print("\nH2 (S3 - S2):"); print(v2[["scenario", "t_d", "role", "p_loss_diff", "p_loss_lo", "p_loss_hi",
-                                       "cvar_diff", "cvar_lo", "cvar_hi", "supported"]].round(3).to_string(index=False))
+                                       "cvar_diff", "cvar_lo", "cvar_hi", "status"]].round(3).to_string(index=False))
     for t_d in sorted(df.t_d.unique()):
         p = FIGURES_DIR / f"e1_box_pandemic_B{main_B}_td{t_d}.pdf"
         boxplot_profit(df, "pandemic", main_B, p, t_d=t_d); write_meta(p, meta)

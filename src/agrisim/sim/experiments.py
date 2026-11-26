@@ -86,7 +86,7 @@ def e3_verdicts(df, B=2000, main_td=2, budget=500):
         v2 = h2(full[full.scenario == "pandemic"] if part == "heatmap" else full, budget, main_td, B)
         prim = v2[v2.role == "primary"]
         if len(prim):
-            r["H2_primary"] = bool(prim.supported.iloc[0])
+            r["H2_primary"] = bool(prim.supported.iloc[0]); r["H2_status"] = prim.status.iloc[0]
             r["H2_p_loss_diff"] = prim.p_loss_diff.iloc[0]; r["H2_cvar_diff"] = prim.cvar_diff.iloc[0]
         chk = v2[v2.role == "baseline_check"]
         if len(chk):

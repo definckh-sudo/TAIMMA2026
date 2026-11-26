@@ -31,7 +31,7 @@ python scripts/reproduce.py all --quick             # fast smoke run (small N, n
 | Artefact | Command | Output (`data/`) |
 |---|---|---|
 | Verification tests (Sect. 5.1) | `python -m pytest -q` | console |
-| Table 5 – E1 strategy comparison, B = 500 | `python scripts/run_mc.py` | `results/e1_summary.csv`, `e1_paired_B500.csv`, `e1_H1.csv`, `e1_H2.csv` |
+| Table 5 – E1 strategy comparison, B = 500 | `python scripts/run_mc.py` | `results/e1_summary.csv`, `e1_leaders.csv`, `e1_paired_B500.csv`, `e1_H1.csv`, `e1_H2.csv` |
 | Fig. 3 – E1 profit distributions | `python scripts/run_mc.py` | `figures/e1_box_pandemic_B500_td{2,5}.pdf` |
 | Fig. 4 – E2 profit vs. trade size | `python scripts/run_mc.py` | `figures/e2_profit_curve_f*.pdf`, `results/e2_*.csv` |
 | Fig. 5 – E3 robustness | `python scripts/run_e3.py` | `figures/e3_strategy_map_td*.pdf`, `e3_tornado_*.pdf`, `results/e3_verdicts.csv` |
@@ -43,6 +43,20 @@ Result rows also carry `model_version`, `parameter_version` and `git_commit`.
 Experiment protocol (locked before the main run): seed 20261106; common random numbers across strategies and
 decision rounds; E1 N = 10,000 per cell, E3 N = 2,000 per cell; CVaR at 5 %; 2,000 paired bootstrap resamples for
 95 % confidence intervals. See `config/experiments/*.json`.
+
+Locked decision rules (team decision memo, 12 items; summarised in `docs/open_items.md`):
+- **H1** – strategy-level ranking reversal: the leading strategy (mean net profit) differs between the two
+  conditions and each leader beats the other with a paired 95 % CI excluding 0. Comparisons: baseline vs pandemic
+  at t_d = 5 and at t_d = 2; pandemic t_d = 2 vs t_d = 5. `route_change` flags whether the domestic/export route
+  also changes.
+- **H2** – pandemic, t_d = 2: ΔP(loss) = S3 − S2 with CI entirely below 0 **and** ΔCVaR5 = S3 − S2 with CI entirely
+  above 0 (`supported`); one of the two only = `partial`. Baseline: no significant mean-profit advantage for S3.
+  t_d = 5: CVaR5 and conditional mean loss reported only.
+- **H3 (noisy)** – per price draw P_r: grid optimum Δhat_r vs closed form Δ*_r; median(Δhat_r) within
+  [P5, P95] of Δ*_r; median relative error and share ≤ 1 % reported.
+- Salvage recovery = rate · P_Europe · Q_arrived for rejected lots only, no import duty, a separate ledger line.
+  Loss decomposition: deterioration loss = (Q0 − Q_arrived) · P_Europe; rejection loss = 1(rejected) ·
+  (Q_arrived · P_Europe − salvage). Conditional mean loss = mean(−π | π < 0), N/A if no loss.
 
 ## Repository layout
 ```
@@ -66,4 +80,5 @@ Layering rule: lower layers never import higher ones; `sim/` and `scripts/` neve
 No participant data is stored in this repository. Pilot logs use pseudonymous IDs and are kept outside the repo.
 
 ## Licence
-To be decided by the team before the public release (see `docs/open_items.md`).
+Code: MIT (`LICENSE`). Simulation outputs released by the team: CC BY 4.0. Pilot data is never released here.
+See `DATA_LICENSE.md`.

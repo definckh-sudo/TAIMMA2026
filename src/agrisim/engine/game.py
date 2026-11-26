@@ -11,15 +11,17 @@ from .round_runner import run_round
 
 class GameSession:
     def __init__(self, scenario, params, agent=None, seed=20261106, replication=0,
-                 npc_enabled=True, start_cash=None, event_sink=None):
+                 npc_enabled=True, start_cash=None, event_sink=None, player_id="P1", session_id=None):
+        """player_id: mã giả danh của người chơi (pilot) – không bao giờ là tên thật; session_id: mã buổi chơi."""
         self.scenario, self.params, self.agent = scenario, params, agent
         self.seed, self.replication = seed, replication
         self.run_id = f"{scenario.scenario_id}-{seed}-{replication}-{uuid.uuid4().hex[:6]}"
+        self.session_id = session_id or self.run_id
         a = params["amm"]
         self.pool = Pool(a["X0"], a["Y0"], a["f"])
         cash = params["player"]["start_cash"] if start_cash is None else start_cash
         self.start_cash = cash
-        self.player = Player("P1", cash)
+        self.player = Player(player_id, cash)
         n = params["npc"]
         self.npc = NPCTrader(n["alpha"], n["threshold"], n["cap_share_of_Y"]) if npc_enabled else None
         self.true_path = generate_true_path(scenario, params, seed, replication)
@@ -31,11 +33,15 @@ class GameSession:
         self._ids += 1
         return f"{prefix}{self._ids:03d}"
 
-    def log_ui(self, r, etype, payload=None):
-        """Điểm ghi log cho giao diện: chỉ nhận sự kiện hành vi (UI_EVENTS), actor luôn là 'player'."""
+    def log_ui(self, r, etype, payload=None, action_id=None):
+        """Điểm ghi log cho giao diện: chỉ nhận sự kiện hành vi (UI_EVENTS), actor luôn là 'player'.
+        Tự gắn các khóa liên kết mà biên bản chốt (Phần V.2) yêu cầu: session/run, round, phase, action_id,
+        state_version của pool và pseudonymous_player_id."""
         if etype not in UI_EVENTS:
             raise ValueError(f"{etype} không phải sự kiện giao diện")
-        self.log(r, etype, "player", payload)
+        link = dict(session_id=self.session_id, phase=self.scenario.phase_of(r).phase, action_id=action_id,
+                    state_version=self.pool.state_version, pseudonymous_player_id=self.player.player_id)
+        self.log(r, etype, "player", link | (payload or {}))
 
     def log(self, r, etype, actor, payload=None, before=None, after=None):
         self._seq += 1
@@ -67,9 +73,12 @@ class GameSession:
                     profit=wealth - self.start_cash, n_shipments=len(self.player.shipments),
                     rejected=sum(1 for s in ships if not s["accepted"]),
                     port_delay=sum(s.port_delay for s in self.player.shipments),
-                    spoilage_value=sum(s["spoilage_value"] for s in ships),
-                    rejected_value=sum(s["rejected_value"] for s in ships),
-                    salvage_revenue=sum(s["salvage_revenue"] for s in ships))
+                    deterioration_loss_value=sum(s["deterioration_loss_value"] for s in ships),
+                    rejection_loss_value=sum(s["rejection_loss_value"] for s in ships),
+                    salvage_recovery=sum(s["salvage_recovery"] for s in ships),
+                    cold_cost=sum(s["cold_cost"] for s in ships),
+                    Q_sell=sum(s["Q_sell"] for s in ships),
+                    departure_phase=(self.player.shipments[0].phase_depart if self.player.shipments else None))
 
     @staticmethod
     def model_version():

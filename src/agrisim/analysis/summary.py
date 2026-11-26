@@ -1,15 +1,17 @@
 import pandas as pd
-from ..core.metrics import summary, avg_loss
+from ..core.metrics import summary, mean_loss_cond
+
+LOSS_COLS = ("deterioration_loss_value", "rejection_loss_value", "salvage_recovery", "cold_cost", "Q_sell")
 
 def summary_table(df, by=None):
-    """Bảng TB, SD, MCSE, P(lỗ), CVaR5%, mức lỗ TB, tổn thất do hư hỏng/từ chối theo nhóm;
-    chiến lược luôn là cột cuối để xếp hạng trong từng ô."""
+    """Bảng TB, SD, MCSE, P(lỗ), CVaR5%, mức lỗ có điều kiện (B5), phân rã tổn thất (B2), chi phí bảo quản
+    theo nhóm; chiến lược luôn là cột cuối để xếp hạng trong từng ô."""
     if by is None:
         by = ("scenario", "t_d", "B", "strategy") if "t_d" in df.columns else ("scenario", "B", "strategy")
     rows = []
     for k, g in df.groupby(list(by)):
-        r = dict(zip(by, k)) | summary(g["profit"].values) | {"avg_loss": avg_loss(g["profit"].values)}
-        for col in ("spoilage_value", "rejected_value"):
+        r = dict(zip(by, k)) | summary(g["profit"].values) | {"mean_loss_cond": mean_loss_cond(g["profit"].values)}
+        for col in LOSS_COLS:
             if col in g:
                 r[f"{col}_mean"] = g[col].mean()
         if "rejected" in g:

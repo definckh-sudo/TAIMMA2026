@@ -15,11 +15,14 @@ def run_cell(scenario_id, strategy, budget, N, seed, decision_round=5, params=No
     sc = load_scenario(scenario_id)
     if overrides:
         params, sc = apply_overrides(params, sc, overrides, decision_round, t_convention_cfg)
+    ph = sc.phase_of(decision_round)          # B6: giai đoạn khởi hành và hệ số thực dùng, ghi vào mọi dòng
+    used = dict(departure_phase=ph.phase, c_ship_multiplier=ph.ship_mult, lambda_multiplier=ph.lambda_mult,
+                T_base_departure=ph.T_base)
     rows = []
     for rep in range(N):
         agent = STRATEGIES[strategy](budget=budget, decision_round=decision_round)
         res = GameSession(sc, params, agent, seed=seed, replication=rep).run()
-        rows.append(res | {"strategy": strategy, "B": budget, "t_d": decision_round} | (tags or {}))
+        rows.append(res | {"strategy": strategy, "B": budget, "t_d": decision_round} | used | (tags or {}))
     return pd.DataFrame(rows)
 
 def _run_job(job):

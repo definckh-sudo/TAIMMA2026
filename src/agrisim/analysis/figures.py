@@ -57,7 +57,8 @@ def strategy_map(verdicts, t_d, path, v1_cell=None):
         ax.plot(ships.index(v1_cell[0]), lams.index(v1_cell[1]), marker="s", mfc="none", mec="k", ms=14)
     handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in STRAT_COLORS.values()]
     ax.legend(handles, names, fontsize=8, loc="upper left", bbox_to_anchor=(1.01, 1))
-    ax.set_title(f"E3: chiến lược tối ưu (pandemic, t_d = {t_d})")
+    phase = {2: "GĐ1", 5: "GĐ2"}.get(t_d, "?")
+    ax.set_title(f"E3 – sensitivity by departure phase: pandemic, t_d = {t_d} ({phase})")
     fig.tight_layout(); fig.savefig(path); plt.close(fig)
 
 def tornado(df, t_d, path, a="S1", b="S2", scenario="pandemic"):

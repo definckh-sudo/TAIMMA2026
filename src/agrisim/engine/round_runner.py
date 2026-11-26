@@ -99,7 +99,7 @@ def step8_settle(game, r):
         sh.settlement = res
         sh.status = ShipmentStatus.SETTLED if res["accepted"] else ShipmentStatus.REJECTED
         # C_out đã trừ lúc khởi hành; lúc đến cộng doanh thu, trừ thuế nhập khẩu và chi phí vốn
-        game.player.cash += res["revenue"] - res["import_duty"] - res["capital_cost"]
+        game.player.cash += res["revenue"] + res["salvage_recovery"] - res["import_duty"] - res["capital_cost"]
         game.player.realized_profit += res["net_profit"]
         game.log(r, EventType.SHIPMENT_SETTLEMENT, "engine", res)
 

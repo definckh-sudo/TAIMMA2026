@@ -10,10 +10,11 @@ def p_loss(x):
     """P(lỗ) = tỷ lệ replication có π < 0."""
     return float((np.asarray(x) < 0).mean())
 
-def avg_loss(x):
-    """Mức lỗ trung bình = E[π | π < 0]; 0 nếu không có lần lỗ nào (H2 báo cáo bổ sung ở t_d = 5)."""
+def mean_loss_cond(x):
+    """B5 (biên bản chốt): MeanLoss_cond = mean(−π_i : π_i < 0) – độ lớn DƯƠNG của khoản lỗ trung bình,
+    có điều kiện là đã lỗ (loss severity, không phải expected loss). NaN (N/A) nếu không có lần lỗ nào."""
     x = np.asarray(x); neg = x[x < 0]
-    return float(neg.mean()) if len(neg) else 0.0
+    return float(-neg.mean()) if len(neg) else float("nan")
 
 def summary(x, a=0.05):
     x = np.asarray(x); n = len(x); sd = x.std(ddof=1); m = x.mean()
@@ -22,10 +23,14 @@ def summary(x, a=0.05):
                 p5=np.quantile(x, .05), p50=np.quantile(x, .5), p95=np.quantile(x, .95), n=n)
 
 def paired_bootstrap(a, b, stat=np.mean, B=2000, seed=7):
-    """KTC 95% của stat(a) − stat(b), lấy mẫu lại theo cặp replication (CRN)."""
+    """KTC 95% của stat(a) − stat(b), lấy mẫu lại theo cặp replication (CRN).
+    Mẫu lại cho ra NaN (vd. mean_loss_cond khi không còn lần lỗ nào) bị bỏ qua khi lấy phân vị."""
     rng = np.random.default_rng(seed); a, b = np.asarray(a), np.asarray(b); n = len(a)
     v = np.empty(B)
     for j in range(B):
         i = rng.integers(0, n, n); v[j] = stat(a[i]) - stat(b[i])
-    lo, hi = np.quantile(v, [0.025, 0.975])
+    if np.isnan(v).all():
+        lo = hi = float("nan")
+    else:
+        lo, hi = np.nanquantile(v, [0.025, 0.975])
     return dict(diff=stat(a) - stat(b), lo=lo, hi=hi)
