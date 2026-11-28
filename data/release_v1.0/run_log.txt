@@ -1,0 +1,97 @@
+
+=== tests: Verification test suite (Sect. 5.1)
+$ python -m pytest -q
+......................................................                   [100%]
+54 passed in 4.76s
+
+=== d7: Deterministic cost-ledger cases, Excel cross-check
+$ python scripts/run_d7_cases.py
+TH0 trước dịch       cold=0 s_T=0.9415 LC=  1141.64 π=   -28.98
+TH0 trước dịch       cold=1 s_T=0.9704 LC=  1178.44 π=   -31.63
+TH1 cú sốc           cold=0 s_T=0.8597 LC=  1378.00 π=    28.83
+TH1 cú sốc           cold=1 s_T=0.9275 LC=  1415.09 π=   102.61
+TH2 cú sốc +1 trễ    cold=0 s_T=0.8468 LC=  1291.44 π= -1291.44
+TH2 cú sốc +1 trễ    cold=1 s_T=0.9205 LC=  1417.69 π=    88.62
+TH3 cú sốc +3 trễ    cold=0 s_T=0.8216 LC=  1296.49 π= -1296.49
+TH3 cú sốc +3 trễ    cold=1 s_T=0.9068 LC=  1422.89 π=    60.91
+TH4 phục hồi         cold=0 s_T=0.9079 LC=  1226.51 π=     7.46
+TH4 phục hồi         cold=1 s_T=0.9530 LC=  1263.45 π=    31.75
+
+=== table5: Table 5 – E1 summary at B = 500 (data/results/e1_summary.csv, e1_H1.csv, e1_H2.csv)
+$ python scripts/run_mc.py --workers 11
+scenario  t_d strategy    mean  p_loss    cvar  mean_loss_cond  rank_mean  rank_cvar
+baseline    2       S1  -25.20    0.95  -55.00           26.76          4          4
+baseline    2       S2    9.17    0.31  -26.80           11.11          1          1
+baseline    2       S3    7.78    0.34  -29.20           11.88          3          3
+baseline    2       S4    8.61    0.31  -27.01           11.01          2          2
+baseline    5       S1  -25.03    0.95  -55.52           26.76          4          4
+baseline    5       S2    9.43    0.31  -28.26           11.79          1          1
+baseline    5       S3    8.04    0.34  -30.63           12.56          3          3
+baseline    5       S4    8.65    0.31  -28.45           11.64          2          2
+pandemic    2       S1    7.79    0.32  -24.13            9.94          4          4
+pandemic    2       S2  159.74    0.02   -0.41           13.67          2          2
+pandemic    2       S3  167.42    0.02    5.23           13.15          1          1
+pandemic    2       S4   57.14    0.03   -2.07            4.00          3          3
+pandemic    5       S1   67.11    0.13  -44.17           24.10          1          1
+pandemic    5       S2 -525.92    1.00 -644.16          525.92          4          4
+pandemic    5       S3 -143.83    1.00 -218.17          143.84          3          2
+pandemic    5       S4   29.74    0.13 -626.83          319.08          2          3
+
+Chiến lược đứng đầu và khoảng cách với chiến lược kế tiếp:
+scenario  t_d leader  leader_mean runner_up  runner_up_mean   gap  gap_lo  gap_hi  gap_excludes_zero
+baseline    2     S2         9.17        S4            8.61  0.56    0.47    0.65               True
+baseline    5     S2         9.43        S4            8.65  0.78    0.67    0.89               True
+pandemic    2     S3       167.42        S2          159.74  7.68    7.62    7.74               True
+pandemic    5     S1        67.11        S4           29.74 37.37   35.00   40.09               True
+
+H1:
+                  comparison top_1 top_2  rank_changes  route_change  diff_1   lo_1   hi_1  diff_2   lo_2   hi_2  supported
+baseline vs pandemic (t_d=5)    S2    S1          True          True   34.46  34.02  34.91  593.03 589.10 597.24       True
+baseline vs pandemic (t_d=2)    S2    S3          True         False    1.39   1.38   1.40    7.68   7.62   7.74       True
+    pandemic: t_d=2 vs t_d=5    S3    S1          True          True  159.63 157.57 161.56  210.94 209.67 212.22       True
+
+H2 (S3 - S2):
+scenario  t_d           role  p_loss_diff  p_loss_lo  p_loss_hi  cvar_diff  cvar_lo  cvar_hi     status
+baseline    2 baseline_check        0.033      0.030      0.037     -2.404   -2.429   -2.377 consistent
+baseline    5 baseline_check        0.031      0.027      0.034     -2.365   -2.391   -2.339 consistent
+pandemic    2        primary       -0.006     -0.008     -0.005      5.640    5.458    5.842  supported
+pandemic    5  supplementary       -0.000     -0.000      0.000    425.991  424.394  427.700        NaN
+
+E2 xác định:
+         pool     f  grid_argmax    d_star  max_profit  rel_error
+[1000, 10000] 0.000       1830.0 1832.1596    335.6805     0.0012
+[1000, 10000] 0.003       1820.0 1819.8576    330.1946     0.0001
+  [800, 8000] 0.000       1470.0 1465.7277    268.5428     0.0029
+  [800, 8000] 0.003       1460.0 1455.8861    264.1539     0.0028
+
+E2 có nhiễu:
+         pool     f  sigma  d_star_expected_price  n_draws  n_no_arbitrage  median_rel_error  share_rel_error_le_1pct  max_rel_error  d_star_p5  d_star_p95  median_d_hat  median_in_p5_p95  share_at_grid_edge  pi_mean_at_expected_star  pi_sd_at_expected_star  p_loss_at_expected_star
+[1000, 10000] 0.000    0.1              1832.1596     2000               2            0.0014                   0.9985         0.0208   886.7499   2840.3065        1800.0              True              0.0005                  336.3219                217.5052                   0.0500
+[1000, 10000] 0.003    0.1              1819.8576     2000               2            0.0014                   0.9990         0.0559   873.0266   2829.5201        1785.0              True              0.0005                  330.8304                215.7204                   0.0505
+  [800, 8000] 0.000    0.1              1465.7277     2000               2            0.0017                   0.9975         0.0308   709.3999   2272.2452        1440.0              True              0.0000                  269.0575                174.0042                   0.0500
+  [800, 8000] 0.003    0.1              1455.8861     2000               2            0.0017                   0.9975         0.0308   698.4213   2263.6161        1430.0              True              0.0000                  264.6643                172.5764                   0.0505
+
+=== fig5: Fig. 5 – E3 optimal-strategy maps and tornado (data/figures/e3_*.pdf, e3_verdicts.csv)
+$ python scripts/run_e3.py --workers 11
+   part                    param value best_pandemic_td2 best_pandemic_td5  H1[baseline vs pandemic (t_d=5)]  H1[baseline vs pandemic (t_d=2)]  H1[pandemic: t_d=2 vs t_d=5]  H2_primary H2_status  H2_p_loss_diff  H2_cvar_diff H2_baseline_check
+   base                     v1.0  v1.0                S3                S1                              True                              True                          True        True supported          -0.007         5.704              True
+one_way     params.quality.s_min   0.8                S3                S1                              True                              True                          True        True supported          -0.007         5.704              True
+one_way     params.quality.s_min 0.825                S3                S1                              True                              True                          True        True supported          -0.007         5.704              True
+one_way     params.quality.s_min  0.85                S3                S1                              True                              True                          True        True supported          -0.007         5.704              True
+one_way     params.quality.s_min 0.875                S3                S1                              True                              True                          True        True supported          -0.007         5.704              True
+one_way     params.quality.s_min   0.9                S3                S1                              True                              True                          True        True supported          -0.007         5.704              True
+one_way   params.quality.salvage   0.0                S3                S1                              True                              True                          True        True supported          -0.007         5.704              True
+one_way   params.quality.salvage   0.3                S3                S1                              True                              True                          True        True supported          -0.007         5.704              True
+one_way   params.quality.salvage   0.5                S3                S1                              True                              True                          True        True supported          -0.007         5.704              True
+one_way         params.npc.alpha   0.1                S3                S1                              True                              True                          True        True supported          -0.004         5.869              True
+one_way         params.npc.alpha   0.5                S3                S1                              True                              True                          True        True supported          -0.009         5.631              True
+one_way       params.capital.r_c   0.0                S3                S1                              True                              True                          True        True supported          -0.004         5.964              True
+one_way       params.capital.r_c 0.005                S3                S1                              True                              True                          True        True supported          -0.010         5.358              True
+one_way scenario.port.delta_port     1                S3                S1                              True                              True                          True        True supported          -0.007         5.704              True
+one_way scenario.port.delta_port     2                S3                S1                              True                              True                          True        True supported          -0.018         8.197              True
+one_way      scenario.sigma_mult   0.5                S3                S1                              True                              True                          True       False   partial           0.000         7.393              True
+one_way    scenario.T_convention  v1.0                S3                S1                              True                              True                          True        True supported          -0.007         5.704              True
+one_way    scenario.T_convention  ceil                S3                S1                              True                              True                          True        True supported          -0.013         6.286              True
+one_way    scenario.T_convention floor                S3                S1                              True                              True                          True        True supported          -0.007         5.704              True
+
+Heatmap: 81 ô; H2 chính không được ủng hộ ở 0 ô.

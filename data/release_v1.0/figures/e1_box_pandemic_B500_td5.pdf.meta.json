@@ -1,0 +1,47 @@
+{
+  "experiment": "E1",
+  "model_version": "1.0.0",
+  "schema_version": "0.1.0",
+  "parameter_version": "v1.0",
+  "scenario_versions": {
+    "baseline": "v1.0",
+    "pandemic": "v1.0"
+  },
+  "git_commit": "b65c2b0c9ef5a02b1ecc0c2d60bef008c8ca4875",
+  "git_dirty": false,
+  "command": "scripts/run_mc.py --workers 11",
+  "created_utc": "2026-11-28T02:30:52+00:00",
+  "config": {
+    "experiment_id": "E1",
+    "purpose": "H1, H2",
+    "scenarios": [
+      "baseline",
+      "pandemic"
+    ],
+    "strategies": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "budgets": [
+      100,
+      500,
+      1000
+    ],
+    "main_budget": 500,
+    "decision_rounds": [
+      2,
+      5
+    ],
+    "h2_main_td": 2,
+    "N": 10000,
+    "seed": 20261106,
+    "cvar_level": 0.05,
+    "bootstrap": 2000,
+    "common_random_numbers": true,
+    "_note": "t_d la yeu to chinh (Feedback 4 muc 1.3); H2 kiem dinh chinh o t_d = 2; B = 500 la ngan sach chinh, 100/1000 cho phu luc."
+  },
+  "N": 10000,
+  "bootstrap": 2000
+}

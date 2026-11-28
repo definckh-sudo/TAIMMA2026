@@ -42,10 +42,12 @@ ghi thêm dòng vào đây, tăng version và chạy lại các thí nghiệm b�
 | `pyproject.toml` | `license = "MIT"`; version đi cùng `MODEL_VERSION` | `pyproject.toml` |
 | Thư mục kết quả công bố | Kết quả chính thức v1.0 chép vào `data/release_v1.0/` (được git theo dõi); `data/results/`, `data/figures/` chỉ là output cục bộ | `DATA_LICENSE.md`, `.gitignore` |
 
-## D. Còn lại
+## D. Lần chạy chính thức
+Tag `v1.0` (commit `b65c2b0`), chạy 28/11/2026, kết quả trong `data/release_v1.0/` (xem README trong đó). Mọi sửa đổi mô hình, tham số hoặc tiêu chí sau mốc này phải tăng version và chạy lại.
+
+## E. Còn lại
 | Việc | Người | Ghi chú |
 |---|---|---|
-| Đổi `MODEL_VERSION` và `pyproject.toml` = "1.0.0", commit, `git tag v1.0`, chạy `python scripts/reproduce.py all --workers 10`, chép kết quả vào `data/release_v1.0/` | maku | Không còn gì chặn |
 | Giao diện gọi `GameSession.log_ui(round, EventType.X, payload, action_id=...)` cho QUOTE_VIEW / DASHBOARD_VIEW / HINT_VIEW / ACTION_CANCEL | qnhu | `log_ui` tự gắn session_id, phase, state_version, pseudonymous_player_id |
 | Rà kịch bản COVID và ERD khớp code trên branch | adao | |
 | Ghi chú cho phần phương pháp E2 | Người viết Mục 5 | Với σ = 0,10, khoảng 0,05% lần bốc giá rất cao làm Δ*_r vượt biên lưới 4.000 USDG; báo cáo cột `share_at_grid_edge` |
