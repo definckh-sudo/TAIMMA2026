@@ -19,4 +19,6 @@ python scripts/run_d7_cases.py            # tình huống COVID theo D7, khớp 
 → `agents/` (S1–S4) → `storage/` (SQLite, CSV) → `sim/` (Monte Carlo) → `analysis/` (bảng, hình, debrief).
 Quy tắc: lớp dưới không import lớp trên; `sim/` và `scripts/` không tự viết công thức.
 
-Xem `docs/open_items.md` cho các điểm còn chờ chốt.
+Nhật ký quyết định (Feedback 4, biên bản 12 điểm, các điểm chốt sau đó): `docs/open_items.md`.
+
+Kết quả chạy chính thức v1.0 (tag `v1.0`, dùng cho bài): `data/release_v1.0/` – xem README trong thư mục đó.

@@ -1,4 +1,4 @@
-# ERD v0.1 (DRAFT) – chờ khóa cùng task "ERD" và GAME04
+# ERD v0.1 – đủ cho pilot (Feedback 4 mục 4.3); sự kiện giao diện ghi vào bảng `event`
 
 Nguồn trường: đặc tả 04/11 mục 9.1 (event log), GAME02 mục 2.3.6. Bảng SQL thật: `src/agrisim/storage/schema.sql`.
 

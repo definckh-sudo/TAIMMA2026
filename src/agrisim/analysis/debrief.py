@@ -7,5 +7,5 @@ def lc_waterfall(settlement):
                                                           ("net_profit", settlement["net_profit"])]
 
 def counterfactual(game_factory, strategies):
-    """TODO (Could): chạy lại S1–S3 trên đúng seed/replication người chơi đã gặp."""
+    """Could (D18) – để sau khi nộp (Feedback 4 mục 4.3): chạy lại S1–S3 trên đúng seed/replication người chơi đã gặp."""
     raise NotImplementedError

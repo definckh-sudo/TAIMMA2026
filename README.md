@@ -36,6 +36,9 @@ python scripts/reproduce.py all --quick             # fast smoke run (small N, n
 | Fig. 4 – E2 profit vs. trade size | `python scripts/run_mc.py` | `figures/e2_profit_curve_f*.pdf`, `results/e2_*.csv` |
 | Fig. 5 – E3 robustness | `python scripts/run_e3.py` | `figures/e3_strategy_map_td*.pdf`, `e3_tornado_*.pdf`, `results/e3_verdicts.csv` |
 
+**Official v1.0 outputs** (produced from tag `v1.0`, cited in the paper) are in `data/release_v1.0/`; see its README.
+`data/results/` and `data/figures/` are local, git-ignored outputs of new runs.
+
 Every result file `X.csv`/`X.pdf` has a sibling `X.meta.json` recording the model version, parameter version,
 scenario versions, seed, sample size, bootstrap count, git commit (with a dirty flag) and the exact command.
 Result rows also carry `model_version`, `parameter_version` and `git_commit`.
