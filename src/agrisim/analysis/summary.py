@@ -18,6 +18,6 @@ def summary_table(df, by=None):
             r["reject_rate"] = (g["rejected"] > 0).mean()
         rows.append(r)
     out = pd.DataFrame(rows)
-    out["rank_mean"] = out.groupby(list(by[:-1]))["mean"].rank(ascending=False).astype(int)
-    out["rank_cvar"] = out.groupby(list(by[:-1]))["cvar"].rank(ascending=False).astype(int)
+    out["rank_mean"] = out.groupby(list(by[:-1]))["mean"].rank(ascending=False, method="min").astype(int)
+    out["rank_cvar"] = out.groupby(list(by[:-1]))["cvar"].rank(ascending=False, method="min").astype(int)
     return out

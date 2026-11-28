@@ -19,7 +19,7 @@ con = connect(a.db); writer = EventLogWriter(con)
 agent = STRATEGIES[a.strategy](budget=a.budget, decision_round=a.decision_round)
 game = GameSession(load_scenario(a.scenario), load_params(), agent, seed=a.seed, replication=a.rep,
                    event_sink=writer)
-writer.register_run(game, a.strategy)
+writer.register_run(game, a.strategy, game.params["parameter_version"])
 res = game.run(); con.commit()
 print("Log toàn vẹn:", check_integrity(con, game.run_id))
 for k, v in res.items():

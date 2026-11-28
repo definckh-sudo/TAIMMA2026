@@ -1,6 +1,6 @@
 [project]
 name = "agrisim"
-version = "1.0.0rc1"            # khớp agrisim.MODEL_VERSION; đổi thành "1.0.0" cùng lúc khi gắn tag v1.0
+version = "1.0.0"               # khớp agrisim.MODEL_VERSION (tag v1.0)
 description = "AgriSim Global simulation core: AMM price formation, perishable logistics, Pandemic Shock scenario"
 readme = "README.md"
 license = "MIT"
