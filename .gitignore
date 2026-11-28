@@ -6,6 +6,8 @@ scripts/data/
 # Giữ lại mốc kết quả gốc để so sánh
 !data/baseline_*/
 !data/baseline_*/**
+!data/release_*/
+!data/release_*/**
 
 # Output của các script Excel/D7 và file kết quả tạm ở gốc repo
 excel/d7_results.csv

@@ -30,11 +30,22 @@ ghi thêm dòng vào đây, tăng version và chạy lại các thí nghiệm b�
 | B11 | E1 chạy B = 100/500/1.000; thân bài B = 500 | `config/experiments/e1_strategies.json` |
 | B12 | MIT cho mã, CC BY 4.0 cho kết quả mô phỏng, không công khai dữ liệu pilot | `LICENSE`, `DATA_LICENSE.md` |
 
-## C. Còn chờ trước khi gắn tag v1.0
+## C. Chốt bổ sung 27–28/11/2026 (phản hồi của adao)
+| Hạng mục | Quyết định | Vị trí |
+|---|---|---|
+| `pandemic.json` | Khóa v1.0: `scenario_version` = "v1.0", `name` = "Pandemic Shock", xóa `status`, xóa `random_events` | `config/scenarios/pandemic.json` |
+| Độ sâu pool | Giữ ×0,8 (GĐ2) và ×1,125 (GĐ3): cuối còn 0,9, phục hồi một phần; ghi trong `notes` | `config/scenarios/pandemic.json` |
+| p_false_price 0,30/0,20/0,10 | Giữ (PAR12, D13, Phụ lục A4: tín hiệu rõ dần); chỉ ảnh hưởng hint hiển thị, S1–S4 không đọc | `notes`, `engine/hints.py` |
+| `p_port` theo giai đoạn | Xóa (thừa: engine chỉ đọc `port_events`); đã kiểm tra E1 không đổi | cả hai file kịch bản, `config.py` |
+| `baseline.json` | Thêm `name` = "Baseline" cho đồng bộ (version giữ v1.0, số liệu không đổi) | `config/scenarios/baseline.json` |
+| Chủ sở hữu bản quyền | "AgriSim Global research team" | `LICENSE` |
+| `pyproject.toml` | `license = "MIT"`; version đi cùng `MODEL_VERSION` | `pyproject.toml` |
+| Thư mục kết quả công bố | Kết quả chính thức v1.0 chép vào `data/release_v1.0/` (được git theo dõi); `data/results/`, `data/figures/` chỉ là output cục bộ | `DATA_LICENSE.md`, `.gitignore` |
+
+## D. Còn lại
 | Việc | Người | Ghi chú |
 |---|---|---|
-| Xác nhận `pandemic.json` đã chốt (`scenario_version` "v1.0-draft" → "v1.0", tên "Pandemic Shock") | adao | Biên bản Phần V.1 yêu cầu không để "draft" trong kết quả chính thức |
-| Xác nhận chủ sở hữu bản quyền ghi trong `LICENSE` | Cả nhóm | Đang ghi "AgriSim Global research team" |
-| Đổi `MODEL_VERSION` = "1.0.0", commit, `git tag v1.0`, chạy chính thức `python scripts/reproduce.py all --workers 10` | maku | Sau hai dòng trên |
+| Đổi `MODEL_VERSION` và `pyproject.toml` = "1.0.0", commit, `git tag v1.0`, chạy `python scripts/reproduce.py all --workers 10`, chép kết quả vào `data/release_v1.0/` | maku | Không còn gì chặn |
 | Giao diện gọi `GameSession.log_ui(round, EventType.X, payload, action_id=...)` cho QUOTE_VIEW / DASHBOARD_VIEW / HINT_VIEW / ACTION_CANCEL | qnhu | `log_ui` tự gắn session_id, phase, state_version, pseudonymous_player_id |
+| Rà kịch bản COVID và ERD khớp code trên branch | adao | |
 | Ghi chú cho phần phương pháp E2 | Người viết Mục 5 | Với σ = 0,10, khoảng 0,05% lần bốc giá rất cao làm Δ*_r vượt biên lưới 4.000 USDG; báo cáo cột `share_at_grid_edge` |

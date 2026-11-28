@@ -14,7 +14,7 @@ FIGURES_DIR = DATA_DIR / "figures"
 class Phase:
     phase: int; rounds: tuple; M_price: float; sigma: float; T_base: int; ship_mult: float
     lambda_mult: float; export_fee: float; pool_scale_on_enter: float; p_false_price: float
-    name: str = ""; p_port: float = 0.0
+    name: str = ""          # xác suất tắc cảng chỉ lấy từ Scenario.port_events (không có p_port theo giai đoạn)
 
 @dataclass(frozen=True)
 class Scenario:
