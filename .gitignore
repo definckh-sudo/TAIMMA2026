@@ -6,6 +6,8 @@ scripts/data/
 # Giữ lại mốc kết quả gốc để so sánh
 !data/baseline_*/
 !data/baseline_*/**
+!data/release_*/
+!data/release_*/**
 
 # Output của các script Excel/D7 và file kết quả tạm ở gốc repo
 excel/d7_results.csv
@@ -31,3 +33,36 @@ Thumbs.db
 # --- Bí mật / cấu hình cá nhân ---
 .env
 .claude/settings.local.json
+
+# Tai lieu noi bo / file tai ve (co thong tin ca nhan) – khong dua len repo
+*.zip
+
+# Tai lieu nhom (Word/PDF/HTML/memo) - chia se qua Drive, khong qua repo
+*.docx
+~$*.docx
+/*.pdf
+/*.html
+*_Decision_Memo*.md
+
+# Du lieu pilot / nguoi tham gia - KHONG BAO GIO dua len repo
+pilot/
+**/pilot_data/
+*.sqlite
+*.db
+*.log
+
+# Ket qua chay tam
+.coverage
+htmlcov/
+
+# Paper-layout exports: regenerate locally for Overleaf; source data and plotting
+# code remain versioned, but duplicate rendered PDFs do not belong in the repo.
+/docs/paper_figures/
+
+# Interface visual assets are excluded until provenance and licence are verified.
+# Do not relax these rules merely to add screenshots or decorative artwork.
+/ui/
+/frontend/public/assets/
+/frontend/src/assets/
+/docs/ui_screenshots/
+**/ASSET_SOURCE_NOTES*

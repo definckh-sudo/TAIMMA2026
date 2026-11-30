@@ -1,4 +1,4 @@
-# ERD v0.1 (DRAFT) – chờ khóa cùng task "ERD" và GAME04
+# ERD v0.1 – đủ cho pilot (Feedback 4 mục 4.3); sự kiện giao diện ghi vào bảng `event`
 
 Nguồn trường: đặc tả 04/11 mục 9.1 (event log), GAME02 mục 2.3.6. Bảng SQL thật: `src/agrisim/storage/schema.sql`.
 
@@ -18,5 +18,7 @@ erDiagram
     HINT { text run_id FK  int round  text price_trend_shown  text price_trend_true  int port_alert  int false_positive  int false_negative }
     ROUND_SNAPSHOT { text run_id FK  int round  real cash  real rice  real X  real Y  real P_pool }
 ```
+
+Sự kiện hành vi giao diện (Feedback 4 mục 4.2): `quote_view`, `dashboard_view`, `hint_view`, `action_cancel` ghi vào bảng `event` (cột `event_type` dạng text, payload JSON) nên không cần thêm bảng; giao diện gọi `GameSession.log_ui(round, EventType.X, payload)`.
 
 Việc cần chốt: kiểu dữ liệu và đơn vị từng trường (data dictionary), khóa ngoại hint → action kế tiếp (hint_id), bảng `local_sale` riêng hay để trong `event`.

@@ -1,8 +1,9 @@
 """Xuất CSV từ SQLite (không sửa dữ liệu gốc)."""
 import csv
 from pathlib import Path
+from ..config import RESULTS_DIR
 
-def export_table(con, table, out_dir="data/results"):
+def export_table(con, table, out_dir=RESULTS_DIR):
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     cur = con.execute(f"SELECT * FROM {table}")
     path = Path(out_dir) / f"{table}.csv"

@@ -16,6 +16,14 @@ class EventType(str, Enum):
     NPC_ARBITRAGE = "npc_arbitrage"
     ACTION_REJECTED = "action_rejected"
     ROUND_SNAPSHOT = "round_snapshot"
+    # Sự kiện hành vi giao diện (Feedback 4 mục 4.2) – để tính chỉ số pilot, vd. "xem dashboard trước khi xác nhận"
+    QUOTE_VIEW = "quote_view"            # người chơi mở quote (lượng gạo, phí, price impact) trước khi mua
+    DASHBOARD_VIEW = "dashboard_view"    # mở dashboard rủi ro / landed cost ước tính
+    HINT_VIEW = "hint_view"              # mở xem hint xu hướng giá / cảnh báo cảng
+    ACTION_CANCEL = "action_cancel"      # hủy một lệnh đang soạn (không đổi trạng thái thật)
+
+# Các loại sự kiện chỉ ghi nhận hành vi, không làm đổi trạng thái game – giao diện gọi qua GameSession.log_ui
+UI_EVENTS = frozenset({EventType.QUOTE_VIEW, EventType.DASHBOARD_VIEW, EventType.HINT_VIEW, EventType.ACTION_CANCEL})
 
 @dataclass
 class Event:

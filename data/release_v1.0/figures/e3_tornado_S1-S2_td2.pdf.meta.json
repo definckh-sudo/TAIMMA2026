@@ -1,0 +1,105 @@
+{
+  "experiment": "E3",
+  "model_version": "1.0.0",
+  "schema_version": "0.1.0",
+  "parameter_version": "v1.0",
+  "scenario_versions": {
+    "baseline": "v1.0",
+    "pandemic": "v1.0"
+  },
+  "git_commit": "b65c2b0c9ef5a02b1ecc0c2d60bef008c8ca4875",
+  "git_dirty": false,
+  "command": "scripts/run_e3.py --workers 11",
+  "created_utc": "2026-11-28T02:33:01+00:00",
+  "config": {
+    "experiment_id": "E3",
+    "purpose": "Do vung H1, H2 (Feedback 3 muc 5.2; Feedback 4 muc 4.2)",
+    "N_per_cell": 2000,
+    "seed": 20261106,
+    "budget": 500,
+    "decision_rounds": [
+      2,
+      5
+    ],
+    "strategies": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "scenarios": [
+      "baseline",
+      "pandemic"
+    ],
+    "bootstrap": 2000,
+    "heatmap": {
+      "scenario": "pandemic",
+      "phase": "departure",
+      "ship_mult": [
+        1.0,
+        3.0,
+        0.25
+      ],
+      "lambda_mult": [
+        1.0,
+        2.0,
+        0.125
+      ],
+      "_note": "Ghi de he so cua giai doan khoi hanh cua t_d (t_d=5 -> GD2: v1.0 = 2.5 / 1.5; t_d=2 -> GD1: v1.0 = 1.05 / 1.0)."
+    },
+    "one_way": {
+      "params.quality.s_min": [
+        0.8,
+        0.825,
+        0.85,
+        0.875,
+        0.9
+      ],
+      "params.quality.salvage": [
+        0.0,
+        0.3,
+        0.5
+      ],
+      "params.npc.alpha": [
+        0.1,
+        0.5
+      ],
+      "params.capital.r_c": [
+        0.0,
+        0.005
+      ],
+      "scenario.port.delta_port": [
+        1,
+        2
+      ],
+      "scenario.sigma_mult": [
+        0.5
+      ],
+      "scenario.T_convention": [
+        "v1.0",
+        "ceil",
+        "floor"
+      ]
+    },
+    "T_convention": {
+      "scenarios": [
+        "pandemic"
+      ],
+      "T0": 6,
+      "T_mult": [
+        1.1,
+        1.6,
+        1.25
+      ],
+      "_note": "Bien ban chot B7: giu v1.0 = 6/10/8 (thiet ke); E3 chay them ceil = 7/10/8 va floor = 6/9/7 (round trung ceil nen bo)."
+    },
+    "_decisions": "Bien ban chot 12 diem: B6 phase khoi hanh; B7 T 6/10/8 + 2 bien the; B8 s_min buoc 0.025, alpha va r_c hai dau mut."
+  },
+  "N": 2000,
+  "bootstrap": 2000,
+  "parts": [
+    "base",
+    "one_way",
+    "heatmap"
+  ]
+}

@@ -1,3 +1,5 @@
 {"experiment_id": "E1", "purpose": "H1, H2", "scenarios": ["baseline", "pandemic"],
- "strategies": ["S1", "S2", "S3", "S4"], "budgets": [100, 500, 1000], "decision_round": 5,
- "N": 10000, "seed": 20261106, "cvar_level": 0.05, "bootstrap": 2000, "common_random_numbers": true}
+ "strategies": ["S1", "S2", "S3", "S4"], "budgets": [100, 500, 1000], "main_budget": 500,
+ "decision_rounds": [2, 5], "h2_main_td": 2,
+ "N": 10000, "seed": 20261106, "cvar_level": 0.05, "bootstrap": 2000, "common_random_numbers": true,
+ "_note": "t_d la yeu to chinh (Feedback 4 muc 1.3); H2 kiem dinh chinh o t_d = 2; B = 500 la ngan sach chinh, 100/1000 cho phu luc."}

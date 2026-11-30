@@ -5,12 +5,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG_DIR = ROOT / "config"
+DATA_DIR = ROOT / "data"          # output luôn ghi vào <gốc repo>/data, chạy từ thư mục nào cũng vậy
+DB_PATH = DATA_DIR / "db" / "agrisim.db"
+RESULTS_DIR = DATA_DIR / "results"
+FIGURES_DIR = DATA_DIR / "figures"
 
 @dataclass(frozen=True)
 class Phase:
     phase: int; rounds: tuple; M_price: float; sigma: float; T_base: int; ship_mult: float
     lambda_mult: float; export_fee: float; pool_scale_on_enter: float; p_false_price: float
-    name: str = ""; p_port: float = 0.0
+    name: str = ""          # xác suất tắc cảng chỉ lấy từ Scenario.port_events (không có p_port theo giai đoạn)
 
 @dataclass(frozen=True)
 class Scenario:
