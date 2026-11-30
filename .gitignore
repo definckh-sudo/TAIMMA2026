@@ -54,3 +54,15 @@ pilot/
 # Ket qua chay tam
 .coverage
 htmlcov/
+
+# Paper-layout exports: regenerate locally for Overleaf; source data and plotting
+# code remain versioned, but duplicate rendered PDFs do not belong in the repo.
+/docs/paper_figures/
+
+# Interface visual assets are excluded until provenance and licence are verified.
+# Do not relax these rules merely to add screenshots or decorative artwork.
+/ui/
+/frontend/public/assets/
+/frontend/src/assets/
+/docs/ui_screenshots/
+**/ASSET_SOURCE_NOTES*
