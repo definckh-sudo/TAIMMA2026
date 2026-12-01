@@ -28,21 +28,27 @@ python scripts/reproduce.py all --workers 8         # all tables and figures at 
 python scripts/reproduce.py all --quick             # fast smoke run (small N, not for the paper)
 ```
 
-| Artefact | Command | Output (`data/`) |
+| Paper artefact | Command | Output (`data/`) |
 |---|---|---|
-| Verification tests (Sect. 5.1) | `python -m pytest -q` | console |
-| Table 5 – E1 strategy comparison, B = 500 | `python scripts/run_mc.py` | `results/e1_summary.csv`, `e1_leaders.csv`, `e1_paired_B500.csv`, `e1_H1.csv`, `e1_H2.csv` |
-| Fig. 3 – E1 profit distributions | `python scripts/run_mc.py` | `figures/e1_box_pandemic_B500_td{2,5}.pdf` |
-| Fig. 4 – E2 profit vs. trade size | `python scripts/run_mc.py` | `figures/e2_profit_curve_f*.pdf`, `results/e2_*.csv` |
-| Fig. 5 – E3 robustness | `python scripts/run_e3.py` | `figures/e3_strategy_map_td*.pdf`, `e3_tornado_*.pdf`, `results/e3_verdicts.csv` |
+| Verification tests (Sect. 4.4) | `python -m pytest -q` | console |
+| Table 4 – E1 outcomes, B = 500 (Sect. 5.1) | `python scripts/run_mc.py` | `results/e1_summary.csv`, `e1_leaders.csv`, `e1_paired_B500.csv`, `e1_H1.csv`, `e1_H2.csv` |
+| E2 / H3 (Sect. 5.2) | `python scripts/run_mc.py` | `results/e2_deterministic.csv`, `e2_noisy.csv` |
+| E3 robustness (Sect. 5.3) | `python scripts/run_e3.py` | `results/e3_verdicts.csv`, `e3_summary.csv` |
+| Fig. 2 – E1 profit distributions; Fig. 3 – E2 profit curve | `python scripts/export_paper_figures.py` (reads `data/release_v1.0/`) | `docs/paper_figures/fig3_e1_pandemic.pdf`, `fig4_e2_profit_curve.pdf` |
 
 **Official v1.0 outputs** (produced from tag `v1.0`, cited in the paper) are in `data/release_v1.0/`; see its README.
 `data/results/` and `data/figures/` are local, git-ignored outputs of new runs.
 
 ## Versioned paper release
 
-The paper must cite the immutable [`v1.0` release tag](https://github.com/definckh-sudo/TAIMMA2026/tree/v1.0),
-not a development branch. To reproduce the released model state, use:
+Two immutable tags identify the paper release:
+
+| Tag | Content | Use |
+|---|---|---|
+| [`v1.0`](https://github.com/definckh-sudo/TAIMMA2026/tree/v1.0) (commit `b65c2b0`) | Simulation model 1.0.0 that produced every result; recorded as `git_commit` in each `.meta.json` | Reproduce the experiments |
+| [`v1.0.1`](https://github.com/definckh-sudo/TAIMMA2026/tree/v1.0.1) | Same model (no change to formulas or configuration) plus the released results in `data/release_v1.0/`, documentation and the paper-figure script | Cited in the paper's Data Availability statement |
+
+Neither tag is a development branch. To reproduce the released model state and rerun the experiments, use:
 
 ```bash
 git checkout v1.0
