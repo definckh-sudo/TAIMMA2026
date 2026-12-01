@@ -24,43 +24,67 @@ OUT = ROOT / "docs" / "paper_figures"
 COLORS = {"S1": "#4477AA", "S2": "#EE6677", "S3": "#228833", "S4": "#CCBB44"}
 
 
+# LNCS text width = 122 mm. Figures are drawn at their final printed width, so the font sizes set here are the
+# sizes in the paper (feedback: >= 8 pt after insertion, same font and size in every figure, no titles inside).
+TEXTWIDTH_IN = 122 / 25.4
+FIG2_WIDTH = 0.9 * TEXTWIDTH_IN          # LaTeX: width=0.9\textwidth
+FIG3_WIDTH = 0.6 * TEXTWIDTH_IN          # LaTeX: width=0.6\textwidth
+
+
 def style():
-    plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9,
-                         "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8})
+    plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8,
+                         "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8,
+                         "pdf.fonttype": 42, "axes.linewidth": 0.7})
 
 
 def e1_boxplots():
+    """Fig. 2: boxes = IQR and median, whiskers = P1 and P99, white diamonds = mean.
+    Outlier points are not drawn (10,000 per box); P1-P99 whiskers keep the tails visible, e.g. the ~5% of S4
+    shipments rejected at t_d = 5 and the ~24% of accepted S2 lots at t_d = 5."""
     df = pd.read_csv(RELEASE / "results" / "e1_results.csv.gz")
-    fig, axes = plt.subplots(1, 2, figsize=(4.72, 2.55), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(FIG2_WIDTH, 2.3), sharey=True)
     for ax, td, letter in zip(axes, (2, 5), ("(a)", "(b)")):
         sub = df[(df.scenario == "pandemic") & (df.B == 500) & (df.t_d == td)]
         values = [sub[sub.strategy == s].profit for s in COLORS]
-        box = ax.boxplot(values, tick_labels=COLORS, patch_artist=True, showfliers=False)
+        box = ax.boxplot(values, tick_labels=COLORS, patch_artist=True, showfliers=False, whis=(1, 99),
+                         widths=0.55, showmeans=True,
+                         meanprops=dict(marker="D", markerfacecolor="white", markeredgecolor="black",
+                                        markersize=4.5),
+                         medianprops=dict(color="black", linewidth=1.0),
+                         whiskerprops=dict(linewidth=0.8), capprops=dict(linewidth=0.8),
+                         boxprops=dict(linewidth=0.8))
         for patch, colour in zip(box["boxes"], COLORS.values()):
-            patch.set_facecolor(colour)
-        ax.axhline(0, color="black", linewidth=0.7, linestyle="--")
-        ax.set_title(f"{letter} Decision round $t_d={td}$")
+            patch.set_facecolor(colour); patch.set_alpha(0.85)
+        ax.axhline(0, color="black", linewidth=0.6, linestyle="--")
+        ax.text(0.03, 0.97, f"{letter} $t_d={td}$", transform=ax.transAxes, ha="left", va="top")
         ax.set_xlabel("Strategy")
     axes[0].set_ylabel("Net profit (USDG)")
-    fig.tight_layout(pad=0.45)
+    fig.tight_layout(pad=0.3, w_pad=0.6)
     fig.savefig(OUT / "fig3_e1_pandemic.pdf")
     plt.close(fig)
 
 
 def e2_curve():
+    """Fig. 3: profit curves at f = 0.3% and P = 14; dashed vertical lines = closed-form optimum Delta* (Eq. 2).
+    Solid vs dash-dot curves keep the two pools distinguishable in black and white."""
     grid = np.arange(0, 4001, 10)
-    pools = ((1000, 10000), (800, 8000))
-    fig, ax = plt.subplots(figsize=(3.35, 2.55))
-    for (x, y), colour, label in zip(pools, ("#4477AA", "#EE6677"), ("Full pool", "Reduced-depth pool")):
+    pools = ((1000, 10000, "#4477AA", "-", "Full pool"), (800, 8000, "#EE6677", "-.", "Reduced-depth pool"))
+    fig, ax = plt.subplots(figsize=(FIG3_WIDTH, 2.15))
+    for x, y, colour, ls, label in pools:
         _, profits = profit_curve(x, y, 14.0, 0.003, grid)
-        ax.plot(grid, profits, color=colour, label=label)
+        ax.plot(grid, profits, color=colour, linestyle=ls, linewidth=1.3, label=label)
         optimum = optimal_trade_size(x, y, 14.0, 0.003)
-        ax.axvline(optimum, color=colour, linewidth=0.8, linestyle=":")
-    ax.axhline(0, color="black", linewidth=0.7)
-    ax.set_xlabel("Trade size, $\\Delta$ (USDG)")
+        ax.vlines(optimum, 0, 440, color=colour, linewidth=0.8, linestyle="--")   # above zero: legend sits below
+        left = x < 1000                                   # reduced pool: label left of its line, full pool: right
+        ax.text(optimum + (-60 if left else 60), 395, f"$\\Delta^*$ = {optimum:,.0f}", color=colour,
+                ha="right" if left else "left", va="center")
+    ax.axhline(0, color="black", linewidth=0.6)
+    ax.set_ylim(-480, 440)
+    ax.set_yticks([-400, -200, 0, 200, 400])
+    ax.set_xlabel("Trade size $\\Delta$ (USDG)")
     ax.set_ylabel("Arbitrage profit (USDG)")
-    ax.legend(frameon=False, loc="best")
-    fig.tight_layout(pad=0.35)
+    ax.legend(frameon=False, loc="lower left", handlelength=2.2)
+    fig.tight_layout(pad=0.3)
     fig.savefig(OUT / "fig4_e2_profit_curve.pdf")
     plt.close(fig)
 
@@ -95,4 +119,4 @@ if __name__ == "__main__":
     style()
     e1_boxplots()
     e2_curve()
-    e3_maps()
+    e3_maps()          # not used in the paper (feedback: the one-colour maps carry no information); kept for the appendix
