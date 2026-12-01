@@ -26,6 +26,7 @@ python scripts/run_game.py --strategy S3            # one 15-round game, SQLite 
 python scripts/reproduce.py --list                  # artefact -> command
 python scripts/reproduce.py all --workers 8         # all tables and figures at the locked sample sizes
 python scripts/reproduce.py all --quick             # fast smoke run (small N, not for the paper)
+python scripts/reproduce.py paperfigs               # redraw paper Fig. 2-3 from data/release_v1.0 (no rerun)
 ```
 
 | Paper artefact | Command | Output (`data/`) |
