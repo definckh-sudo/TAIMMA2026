@@ -28,7 +28,7 @@ COLORS = {"S1": "#4477AA", "S2": "#EE6677", "S3": "#228833", "S4": "#CCBB44"}
 # sizes in the paper (feedback: >= 8 pt after insertion, same font and size in every figure, no titles inside).
 TEXTWIDTH_IN = 122 / 25.4
 FIG2_WIDTH = 0.9 * TEXTWIDTH_IN          # LaTeX: width=0.9\textwidth
-FIG3_WIDTH = 0.6 * TEXTWIDTH_IN          # LaTeX: width=0.6\textwidth
+FIG3_WIDTH = 0.5 * TEXTWIDTH_IN          # LaTeX: width=0.5\textwidth
 
 
 def style():
@@ -60,7 +60,7 @@ def e1_boxplots():
         ax.set_xlabel("Strategy")
     axes[0].set_ylabel("Net profit (USDG)")
     fig.tight_layout(pad=0.3, w_pad=0.6)
-    fig.savefig(OUT / "fig3_e1_pandemic.pdf")
+    fig.savefig(OUT / "fig2_e1_pandemic.pdf")              # paper Fig. 2
     plt.close(fig)
 
 
@@ -69,23 +69,24 @@ def e2_curve():
     Solid vs dash-dot curves keep the two pools distinguishable in black and white."""
     grid = np.arange(0, 4001, 10)
     pools = ((1000, 10000, "#4477AA", "-", "Full pool"), (800, 8000, "#EE6677", "-.", "Reduced-depth pool"))
-    fig, ax = plt.subplots(figsize=(FIG3_WIDTH, 2.15))
+    fig, ax = plt.subplots(figsize=(FIG3_WIDTH, 2.0))
     for x, y, colour, ls, label in pools:
         _, profits = profit_curve(x, y, 14.0, 0.003, grid)
         ax.plot(grid, profits, color=colour, linestyle=ls, linewidth=1.3, label=label)
         optimum = optimal_trade_size(x, y, 14.0, 0.003)
         ax.vlines(optimum, 0, 440, color=colour, linewidth=0.8, linestyle="--")   # above zero: legend sits below
         left = x < 1000                                   # reduced pool: label left of its line, full pool: right
-        ax.text(optimum + (-60 if left else 60), 395, f"$\\Delta^*$ = {optimum:,.0f}", color=colour,
+        ax.text(optimum + (-60 if left else 60), 395, f"$\\Delta^*$={optimum:,.0f}", color=colour,
                 ha="right" if left else "left", va="center")
     ax.axhline(0, color="black", linewidth=0.6)
     ax.set_ylim(-480, 440)
     ax.set_yticks([-400, -200, 0, 200, 400])
+    ax.set_xticks([0, 1000, 2000, 3000, 4000], ["0", "1,000", "2,000", "3,000", "4,000"])
     ax.set_xlabel("Trade size $\\Delta$ (USDG)")
     ax.set_ylabel("Arbitrage profit (USDG)")
     ax.legend(frameon=False, loc="lower left", handlelength=2.2)
     fig.tight_layout(pad=0.3)
-    fig.savefig(OUT / "fig4_e2_profit_curve.pdf")
+    fig.savefig(OUT / "fig3_e2_profit_curve.pdf")          # paper Fig. 3
     plt.close(fig)
 
 
@@ -110,7 +111,7 @@ def e3_maps():
     handles = [plt.Rectangle((0, 0), 1, 1, color=colour) for colour in COLORS.values()]
     fig.legend(handles, names, loc="upper center", bbox_to_anchor=(0.5, 1.04), ncol=4, frameon=False)
     fig.tight_layout(pad=0.4)
-    fig.savefig(OUT / "fig5_e3_strategy_maps.pdf", bbox_inches="tight")
+    fig.savefig(OUT / "appendix_e3_strategy_maps.pdf", bbox_inches="tight")   # not used in the paper
     plt.close(fig)
 
 

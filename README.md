@@ -34,7 +34,7 @@ python scripts/reproduce.py all --quick             # fast smoke run (small N, n
 | Table 4 – E1 outcomes, B = 500 (Sect. 5.1) | `python scripts/run_mc.py` | `results/e1_summary.csv`, `e1_leaders.csv`, `e1_paired_B500.csv`, `e1_H1.csv`, `e1_H2.csv` |
 | E2 / H3 (Sect. 5.2) | `python scripts/run_mc.py` | `results/e2_deterministic.csv`, `e2_noisy.csv` |
 | E3 robustness (Sect. 5.3) | `python scripts/run_e3.py` | `results/e3_verdicts.csv`, `e3_summary.csv` |
-| Fig. 2 – E1 profit distributions; Fig. 3 – E2 profit curve | `python scripts/export_paper_figures.py` (reads `data/release_v1.0/`) | `docs/paper_figures/fig3_e1_pandemic.pdf`, `fig4_e2_profit_curve.pdf` |
+| Fig. 2 – E1 profit distributions; Fig. 3 – E2 profit curve | `python scripts/export_paper_figures.py` (reads `data/release_v1.0/`) | `docs/paper_figures/fig2_e1_pandemic.pdf`, `fig3_e2_profit_curve.pdf` |
 
 **Official v1.0 outputs** (produced from tag `v1.0`, cited in the paper) are in `data/release_v1.0/`; see its README.
 `data/results/` and `data/figures/` are local, git-ignored outputs of new runs.
