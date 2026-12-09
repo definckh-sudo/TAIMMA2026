@@ -1,0 +1,10 @@
+TH0 trước dịch       cold=0 s_T=0.9415 LC=  1141.64 π=   -28.98
+TH0 trước dịch       cold=1 s_T=0.9704 LC=  1178.44 π=   -31.63
+TH1 cú sốc           cold=0 s_T=0.8597 LC=  1378.00 π=    28.83
+TH1 cú sốc           cold=1 s_T=0.9275 LC=  1415.09 π=   102.61
+TH2 cú sốc +1 trễ    cold=0 s_T=0.8468 LC=  1291.44 π= -1291.44
+TH2 cú sốc +1 trễ    cold=1 s_T=0.9205 LC=  1417.69 π=    88.62
+TH3 cú sốc +3 trễ    cold=0 s_T=0.8216 LC=  1296.49 π= -1296.49
+TH3 cú sốc +3 trễ    cold=1 s_T=0.9068 LC=  1422.89 π=    60.91
+TH4 phục hồi         cold=0 s_T=0.9079 LC=  1226.51 π=     7.46
+TH4 phục hồi         cold=1 s_T=0.9530 LC=  1263.45 π=    31.75

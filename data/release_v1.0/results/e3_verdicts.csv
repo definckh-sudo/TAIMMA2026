@@ -1,0 +1,101 @@
+part,param,value,best_pandemic_td2,best_pandemic_td5,H1[baseline vs pandemic (t_d=5)],H1[baseline vs pandemic (t_d=2)],H1[pandemic: t_d=2 vs t_d=5],H2_primary,H2_status,H2_p_loss_diff,H2_cvar_diff,H2_baseline_check,ship_mult,lambda_mult,git_commit
+base,v1.0,v1.0,S3,S1,True,True,True,True,supported,-0.007000000000000001,5.704360562159097,True,,,b65c2b0c9ef5
+one_way,params.quality.s_min,0.8,S3,S1,True,True,True,True,supported,-0.007000000000000001,5.704360562159097,True,,,b65c2b0c9ef5
+one_way,params.quality.s_min,0.825,S3,S1,True,True,True,True,supported,-0.007000000000000001,5.704360562159097,True,,,b65c2b0c9ef5
+one_way,params.quality.s_min,0.85,S3,S1,True,True,True,True,supported,-0.007000000000000001,5.704360562159097,True,,,b65c2b0c9ef5
+one_way,params.quality.s_min,0.875,S3,S1,True,True,True,True,supported,-0.007000000000000001,5.704360562159097,True,,,b65c2b0c9ef5
+one_way,params.quality.s_min,0.9,S3,S1,True,True,True,True,supported,-0.007000000000000001,5.704360562159097,True,,,b65c2b0c9ef5
+one_way,params.quality.salvage,0.0,S3,S1,True,True,True,True,supported,-0.007000000000000001,5.704360562159097,True,,,b65c2b0c9ef5
+one_way,params.quality.salvage,0.3,S3,S1,True,True,True,True,supported,-0.007000000000000001,5.704360562159097,True,,,b65c2b0c9ef5
+one_way,params.quality.salvage,0.5,S3,S1,True,True,True,True,supported,-0.007000000000000001,5.704360562159097,True,,,b65c2b0c9ef5
+one_way,params.npc.alpha,0.1,S3,S1,True,True,True,True,supported,-0.004000000000000001,5.869023028162328,True,,,b65c2b0c9ef5
+one_way,params.npc.alpha,0.5,S3,S1,True,True,True,True,supported,-0.009000000000000001,5.6311879781887955,True,,,b65c2b0c9ef5
+one_way,params.capital.r_c,0.0,S3,S1,True,True,True,True,supported,-0.0035000000000000014,5.963988767669211,True,,,b65c2b0c9ef5
+one_way,params.capital.r_c,0.005,S3,S1,True,True,True,True,supported,-0.010499999999999995,5.358459956721237,True,,,b65c2b0c9ef5
+one_way,scenario.port.delta_port,1,S3,S1,True,True,True,True,supported,-0.007000000000000001,5.704360562159097,True,,,b65c2b0c9ef5
+one_way,scenario.port.delta_port,2,S3,S1,True,True,True,True,supported,-0.018000000000000002,8.197266077688896,True,,,b65c2b0c9ef5
+one_way,scenario.sigma_mult,0.5,S3,S1,True,True,True,False,partial,0.0,7.393332169784319,True,,,b65c2b0c9ef5
+one_way,scenario.T_convention,v1.0,S3,S1,True,True,True,True,supported,-0.007000000000000001,5.704360562159097,True,,,b65c2b0c9ef5
+one_way,scenario.T_convention,ceil,S3,S1,True,True,True,True,supported,-0.012999999999999998,6.285883586944944,True,,,b65c2b0c9ef5
+one_way,scenario.T_convention,floor,S3,S1,True,True,True,True,supported,-0.007000000000000001,5.704360562159097,True,,,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.0x1.0,S3,S1,True,True,True,True,supported,-0.006,5.704676281675209,,1.0,1.0,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.0x1.125,S3,S1,True,True,True,True,supported,-0.016,8.606302996140846,,1.0,1.125,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.0x1.25,S3,S1,True,True,True,True,supported,-0.022500000000000003,11.478768368090195,,1.0,1.25,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.0x1.375,S3,S1,True,True,True,True,supported,-0.027,14.339490642673535,,1.0,1.375,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.0x1.5,S3,S1,True,True,True,True,supported,-0.0325,17.166902536886205,,1.0,1.5,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.0x1.625,S3,S1,True,True,True,True,supported,-0.050499999999999996,96.8351989260403,,1.0,1.625,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.0x1.75,S3,S1,True,True,True,True,supported,-0.0685,98.65318758195886,,1.0,1.75,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.0x1.875,S3,S1,True,True,True,True,supported,-0.1295,517.1190143708184,,1.0,1.875,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.0x2.0,S3,S1,True,True,True,True,supported,-0.1355,514.0996885762943,,1.0,2.0,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.25x1.0,S3,S1,True,True,True,True,supported,-0.0125,5.703097684094559,,1.25,1.0,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.25x1.125,S3,S1,True,True,True,True,supported,-0.016500000000000004,8.604724398560188,,1.25,1.125,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.25x1.25,S3,S1,True,True,True,True,supported,-0.0225,11.480049545768846,,1.25,1.25,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.25x1.375,S3,S1,True,True,True,True,supported,-0.026000000000000002,14.34103430039657,,1.25,1.375,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.25x1.5,S3,S1,True,True,True,True,supported,-0.0425,17.168715785867455,,1.25,1.5,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.25x1.625,S3,S1,True,True,True,True,supported,-0.064,96.77550858900062,,1.25,1.625,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.25x1.75,S3,S1,True,True,True,True,supported,-0.07650000000000001,98.5923957739286,,1.25,1.75,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.25x1.875,S3,S1,True,True,True,True,supported,-0.1325,516.726436586161,,1.25,1.875,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.25x2.0,S3,S1,True,True,True,True,supported,-0.1475,513.7079044523468,,1.25,2.0,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.5x1.0,S3,S1,True,True,True,True,supported,-0.010500000000000002,5.7015190865139305,,1.5,1.0,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.5x1.125,S3,S1,True,True,True,True,supported,-0.0165,8.603763575964631,,1.5,1.125,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.5x1.25,S3,S1,True,True,True,True,supported,-0.020999999999999998,11.481330723447497,,1.5,1.25,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.5x1.375,S3,S1,True,True,True,True,supported,-0.036500000000000005,14.342870111646597,,1.5,1.375,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.5x1.5,S3,S1,True,True,True,True,supported,-0.056,17.170529034848727,,1.5,1.5,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.5x1.625,S3,S1,True,True,True,True,supported,-0.07100000000000001,96.71492168790031,,1.5,1.625,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.5x1.75,S3,S1,True,True,True,True,supported,-0.08299999999999999,98.53087108019128,,1.5,1.75,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.5x1.875,S3,S1,True,True,True,True,supported,-0.1395,516.3337893692992,,1.5,1.875,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.5x2.0,S3,S1,True,True,True,True,supported,-0.14750000000000002,513.3153173637061,,1.5,2.0,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.75x1.0,S3,S1,True,True,True,True,supported,-0.011000000000000003,5.7001084191397915,,1.75,1.0,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.75x1.125,S3,S1,True,True,True,True,supported,-0.013999999999999999,8.604150542638404,,1.75,1.125,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.75x1.25,S3,S1,True,True,True,True,supported,-0.034999999999999996,11.482960617348507,,1.75,1.25,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.75x1.375,S3,S1,True,True,True,True,supported,-0.0535,14.345143838276833,,1.75,1.375,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.75x1.5,S3,S1,True,True,True,True,supported,-0.0635,17.17234228383001,,1.75,1.5,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.75x1.625,S3,S1,True,True,True,True,supported,-0.0755,96.6543347868,,1.75,1.625,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.75x1.75,S3,S1,True,True,True,True,supported,-0.0885,98.46921937714052,,1.75,1.75,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.75x1.875,S3,S1,True,True,True,True,supported,-0.141,515.9411421524377,,1.75,1.875,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,1.75x2.0,S3,S1,True,True,True,True,supported,-0.14900000000000002,512.9226733447383,,1.75,2.0,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.0x1.0,S3,S1,True,True,True,True,supported,-0.013000000000000005,5.699843568965363,,2.0,1.0,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.0x1.125,S3,S1,True,True,True,True,supported,-0.02849999999999999,8.605101953248337,,2.0,1.125,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.0x1.25,S3,S1,True,True,True,True,supported,-0.0455,11.485665797156575,,2.0,1.25,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.0x1.375,S3,S1,True,True,True,True,supported,-0.05500000000000001,14.348293396933055,,2.0,1.375,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.0x1.5,S3,S1,True,True,True,True,supported,-0.061999999999999986,17.174155532811266,,2.0,1.5,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.0x1.625,S3,S1,True,True,True,True,supported,-0.08049999999999999,96.59340287799246,,2.0,1.625,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.0x1.75,S3,S1,True,True,True,True,supported,-0.09249999999999999,98.40756767408982,,2.0,1.75,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.0x1.875,S3,S1,True,True,True,True,supported,-0.14,515.5484949355762,,2.0,1.875,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.0x2.0,S3,S1,True,True,True,True,supported,-0.15200000000000002,512.5300293257703,,2.0,2.0,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.25x1.0,S3,S1,True,True,True,True,supported,-0.022499999999999992,5.70041055587177,,2.25,1.0,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.25x1.125,S3,S1,True,True,True,True,supported,-0.038000000000000006,8.606680611831603,,2.25,1.125,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.25x1.25,S3,S1,True,True,True,True,supported,-0.044,11.489120617262039,,2.25,1.25,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.25x1.375,S3,S1,True,True,True,True,supported,-0.05099999999999999,14.351442955589256,,2.25,1.375,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.25x1.5,S3,S1,True,True,True,True,supported,-0.062499999999999986,17.17624559677123,,2.25,1.5,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.25x1.625,S3,S1,True,True,True,True,supported,-0.08549999999999999,96.53175117494163,,2.25,1.625,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.25x1.75,S3,S1,True,True,True,True,supported,-0.10600000000000001,98.34591597103893,,2.25,1.75,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.25x1.875,S3,S1,True,True,True,True,supported,-0.14549999999999996,515.1558477187145,,2.25,1.875,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.25x2.0,S3,S1,True,True,True,True,supported,-0.1565,512.1373853068023,,2.25,2.0,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.5x1.0,S3,S1,True,True,True,True,supported,-0.028499999999999998,5.701005600717899,,2.5,1.0,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.5x1.125,S3,S1,True,True,True,True,supported,-0.033,8.608259270414862,,2.5,1.125,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.5x1.25,S3,S1,True,True,True,True,supported,-0.03499999999999999,11.492575437367499,,2.5,1.25,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.5x1.375,S3,S1,True,True,True,True,supported,-0.05499999999999999,14.354592514245525,,2.5,1.375,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.5x1.5,S3,S1,True,True,True,True,supported,-0.07749999999999999,17.178247141628297,,2.5,1.5,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.5x1.625,S3,S1,True,True,True,True,supported,-0.097,96.47009947189089,,2.5,1.625,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.5x1.75,S3,S1,True,True,True,True,supported,-0.11650000000000002,98.28426426798816,,2.5,1.75,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.5x1.875,S3,S1,True,True,True,True,supported,-0.1465,514.7619855125351,,2.5,1.875,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.5x2.0,S3,S1,True,True,True,True,supported,-0.14300000000000002,511.74389951462894,,2.5,2.0,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.75x1.0,S3,S1,True,True,True,True,supported,-0.0175,5.701600645564021,,2.75,1.0,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.75x1.125,S3,S1,True,True,True,True,supported,-0.030999999999999986,8.610127535544386,,2.75,1.125,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.75x1.25,S3,S1,True,True,True,True,supported,-0.046499999999999986,11.496030257472938,,2.75,1.25,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.75x1.375,S3,S1,True,True,True,True,supported,-0.06799999999999998,14.357742072901736,,2.75,1.375,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.75x1.5,S3,S1,True,True,True,True,supported,-0.087,17.17966690180318,,2.75,1.5,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.75x1.625,S3,S1,True,True,True,True,supported,-0.10700000000000001,96.40844776884,,2.75,1.625,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.75x1.75,S3,S1,True,True,True,True,supported,-0.1175,98.2226125649374,,2.75,1.75,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.75x1.875,S3,S1,True,True,True,True,supported,-0.1325,514.3684545446055,,2.75,1.875,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,2.75x2.0,S3,S1,True,True,True,True,supported,-0.137,511.3512316396136,,2.75,2.0,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,3.0x1.0,S3,S1,True,True,True,True,supported,-0.02049999999999999,5.702195690410186,,3.0,1.0,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,3.0x1.125,S3,S1,True,True,True,True,supported,-0.03999999999999998,8.613011389558231,,3.0,1.125,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,3.0x1.25,S3,S1,True,True,True,True,supported,-0.055499999999999994,11.49948507757837,,3.0,1.25,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,3.0x1.375,S3,S1,True,True,True,True,supported,-0.07749999999999999,14.360891631557948,,3.0,1.375,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,3.0x1.5,S3,S1,True,True,True,True,supported,-0.09100000000000003,17.181086661978043,,3.0,1.5,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,3.0x1.625,S3,S1,True,True,True,True,supported,-0.10499999999999998,96.34572611431855,,3.0,1.625,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,3.0x1.75,S3,S1,True,True,True,True,supported,-0.10899999999999999,98.16096086188662,,3.0,1.75,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,3.0x1.875,S3,S1,True,True,True,True,supported,-0.12200000000000003,513.9749601605945,,3.0,1.875,b65c2b0c9ef5
+heatmap,ship_mult x lambda_mult,3.0x2.0,S3,S1,True,True,True,True,supported,-0.12749999999999997,510.95860034851665,,3.0,2.0,b65c2b0c9ef5

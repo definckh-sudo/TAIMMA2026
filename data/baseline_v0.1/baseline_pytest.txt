@@ -1,0 +1,40 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0 -- D:\Project_SinhVien\TAIMMA\agrisim\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Project_SinhVien\TAIMMA\agrisim
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 30 items
+
+tests/integration/test_game_flow.py::test_baseline_shipment_arrives_after_T_base PASSED [  3%]
+tests/integration/test_game_flow.py::test_pandemic_runs_and_settles PASSED [  6%]
+tests/integration/test_game_flow.py::test_d6_blocks_late_shipment PASSED [ 10%]
+tests/regression/test_reproducibility.py::test_same_seed_same_result PASSED [ 13%]
+tests/regression/test_reproducibility.py::test_common_random_numbers PASSED [ 16%]
+tests/unit/test_amm.py::test_ut01_invariant_no_fee PASSED                [ 20%]
+tests/unit/test_amm.py::test_k_increases_with_fee PASSED                 [ 23%]
+tests/unit/test_amm.py::test_a5_output PASSED                            [ 26%]
+tests/unit/test_amm.py::test_ut02_impact_grows_with_size PASSED          [ 30%]
+tests/unit/test_amm.py::test_ut05_optimal_trade[1000-10000-0-1832.16-335.68] PASSED [ 33%]
+tests/unit/test_amm.py::test_ut05_optimal_trade[1000-10000-0.003-1819.86-330.19] PASSED [ 36%]
+tests/unit/test_amm.py::test_ut05_optimal_trade[800-8000-0-1465.73-268.54] PASSED [ 40%]
+tests/unit/test_amm.py::test_ut05_optimal_trade[800-8000-0.003-1455.89-264.16] PASSED [ 43%]
+tests/unit/test_amm.py::test_pool_shock_keeps_price PASSED               [ 46%]
+tests/unit/test_ledger.py::test_teacher_values[13-0.01-6-0.5-0-0--16.43] PASSED [ 50%]
+tests/unit/test_ledger.py::test_teacher_values[13-0.01-6-0.5-0-1--18.65] PASSED [ 53%]
+tests/unit/test_ledger.py::test_teacher_values[18-0.015-10-1.25-0.15-0-54.1] PASSED [ 56%]
+tests/unit/test_ledger.py::test_teacher_values[18-0.015-11-1.25-0.15-0--1263.64] PASSED [ 60%]
+tests/unit/test_ledger.py::test_teacher_values[18-0.015-10-1.25-0.15-1-128.61] PASSED [ 63%]
+tests/unit/test_ledger.py::test_teacher_values[18-0.015-11-1.25-0.15-1-117.22] PASSED [ 66%]
+tests/unit/test_ledger.py::test_teacher_values[18-0.015-13-1.25-0.15-1-94.71] PASSED [ 70%]
+tests/unit/test_ledger.py::test_capital_cost_example PASSED              [ 73%]
+tests/unit/test_ledger.py::test_local_sale_pro_rata PASSED               [ 76%]
+tests/unit/test_ledger.py::test_boundaries PASSED                        [ 80%]
+tests/unit/test_npc.py::test_buy_when_pool_cheap PASSED                  [ 83%]
+tests/unit/test_npc.py::test_sell_when_pool_expensive PASSED             [ 86%]
+tests/unit/test_npc.py::test_no_op_inside_threshold PASSED               [ 90%]
+tests/unit/test_port_and_hints.py::test_port_frequency_close_to_config PASSED [ 93%]
+tests/unit/test_port_and_hints.py::test_no_port_event_outside_window PASSED [ 96%]
+tests/unit/test_port_and_hints.py::test_hint_does_not_change_truth PASSED [100%]
+
+============================= 30 passed in 0.64s ==============================

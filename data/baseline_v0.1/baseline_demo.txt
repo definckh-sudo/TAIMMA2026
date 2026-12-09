@@ -1,0 +1,8 @@
+baseline  S1: profit =   -48.29  port_delay = 0  rejected = 0
+baseline  S2: profit =   -14.47  port_delay = 0  rejected = 0
+baseline  S3: profit =   -16.59  port_delay = 0  rejected = 0
+baseline  S4: profit =   -14.47  port_delay = 0  rejected = 0
+pandemic  S1: profit =   -56.88  port_delay = 0  rejected = 0
+pandemic  S2: profit =  -640.37  port_delay = 3  rejected = 1
+pandemic  S3: profit =  -190.55  port_delay = 3  rejected = 0
+pandemic  S4: profit =  -190.55  port_delay = 3  rejected = 0
