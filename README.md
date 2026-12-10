@@ -1,4 +1,5 @@
 # AgriSim Global – simulation core
+[![DOI](https://zenodo.org/badge/DOI/YOUR_DOI.svg)](https://doi.org/YOUR_DOI)
 
 Simulation core of **AgriSim Global**, a serious game that combines AMM-based price formation (a constant-product
 rice–USDG pool), perishable-goods logistics (lead time, port congestion, quality decay, climate-controlled
